@@ -3,6 +3,22 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] — 2026-12-12
+
+Plugin text adjusted for the Claude plugin directory policy. No change to
+what the plugin does.
+
+### Changed
+- **Capability IDs use hyphens.** `data.search` is now `data-search`, and so on
+  for every ID in the capability map, so none reads as a web address.
+- **Relative paths between skills.** `design`, `extend`, `migrate` and
+  `data-residency` refer to sibling skills with `../` paths relative to the
+  skill's own folder instead of a plugin-root variable.
+- **Repo scan names libraries plainly.** Scoped package names such as
+  `@nestjs/core` became plain names such as NestJS.
+- **Plugin README.** Install commands, links and development steps moved to
+  the top-level README only.
+
 ## [1.2.0] — 2026-11-11
 
 Clearer eval claims, works on every surface, sharper description.
