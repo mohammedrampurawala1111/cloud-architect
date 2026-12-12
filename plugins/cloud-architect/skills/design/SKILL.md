@@ -47,8 +47,10 @@ self-reported.
 7. **Fit the platform that exists.** With an org profile, anything outside its
    guardrails is an explicit exception with its own ADR.
 
-Paths starting with `../` are relative to this skill's base directory: they
-point to sibling skills in this plugin.
+The other skills of this plugin are folders next to this skill's own folder. "The
+`extend` skill file" means `SKILL.md` in the `extend` folder; a file "in the
+`interview` skill's references folder" is in that folder's `references`
+subfolder.
 
 ## Existing system? Route first
 - The user wants to **add a feature, integration or service to an existing
@@ -56,8 +58,8 @@ point to sibling skills in this plugin.
   system") → follow `cloud-architect:extend` instead of this workflow.
 - The user wants to **move, re-platform, modernise or replace an existing or
   on-premises system** → follow `cloud-architect:migrate`.
-Load the one you need with a Read of `../extend/SKILL.md`
-or `../migrate/SKILL.md`, in the same turn as any
+Load the one you need with a Read of the `extend` skill file
+or the `migrate` skill file, in the same turn as any
 other file you need. They use this skill's step 4 (team fit), step 6 (consistency) and its ADR and
 diagram rules. Everything else below is for new systems.
 
@@ -80,12 +82,12 @@ Triggers (each adds its skill, in any mode except Quick):
 **Load what you need in one turn, with parallel Read calls** (not the Skill
 tool, which loads one at a time): right after deciding the mode, Read every
 triggered file together, plus any reference file you need:
-- `../data-residency/SKILL.md` (and its
+- the `data-residency` skill file (and its
   `references/regulations.md` in the same turn)
-- `../decision-brief/SKILL.md`
+- the `decision-brief` skill file
 
-Follow them as if loaded; a `../` path inside them is relative to their own
-folder, so it resolves to the same sibling skills. Don't work from memory of them. Don't load `team-fit`,
+Follow them as if loaded; skill names inside them point to the same sibling
+folders. Don't work from memory of them. Don't load `team-fit`,
 `capability-map`, `diagram` or `adr`, or their reference files: what this skill
 needs from them is below. With no trigger and no org profile, read nothing and
 go straight to the workflow.
@@ -94,7 +96,7 @@ go straight to the workflow.
 
 ### 1. Requirements
 If details are missing and the user can answer, use the `interview` skill
-(skip what `$ARGUMENTS` already answers). If they can't ("don't ask"), or in
+(skip what the request already answers). If they can't ("don't ask"), or in
 Quick mode, assume and list the assumptions. Produce the Requirements Summary
 (template at the end) and, when interviewing, ask the user to confirm it.
 
@@ -180,7 +182,7 @@ from this list (closest class if the product isn't listed; say why):
 - `managed_scheduler`: Amazon EventBridge Scheduler, Cloud Scheduler
 - `managed_secrets`: AWS KMS, Azure Key Vault, Google Secret Manager, AWS Secrets Manager, AWS Systems Manager Parameter Store
 - `object_storage`: Amazon EFS, Azure Blob Storage, Google Cloud Storage, Cloudflare R2, Amazon S3, Hetzner Object Storage
-- `paas`: AWS App Runner, Azure App Service, Google App Engine, Fly.io, AWS Elastic Beanstalk, Heroku, AWS Transfer Family, Render
+- `paas`: AWS App Runner, Azure App Service, Google App Engine, Fly, AWS Elastic Beanstalk, Heroku, AWS Transfer Family, Render
 - `serverless_functions`: AWS Lambda, Azure Functions, Cloud Run functions, Cloudflare Workers, Scaleway Serverless Functions
 - `static_site`: AWS Amplify Hosting, Azure Static Web Apps, Firebase Hosting, Netlify
 
@@ -331,7 +333,7 @@ user to pick: follow `decision-brief`. Otherwise ask the user to choose.
 | `controls.md` | From `data-residency` | Full (trigger) |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
-(`../diagram/SKILL.md`, "Check before finishing") and fix
+(the `diagram` skill file, "Check before finishing") and fix
 anything that fails. In Quick mode write only `README.md`, and only if the
 user wants files.
 

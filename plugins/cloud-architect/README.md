@@ -57,7 +57,7 @@ doesn't match its mechanism.
 
 ## Where it works
 
-- **Claude Code** (CLI, desktop and IDE extensions): reads the repository
+- **Claude Code** (terminal, desktop and IDE extensions): reads the repository
   read-only and writes the design to `docs/architecture/<name>/`. Built and
   tested here.
 - **Claude chat and Cowork:** answers in the conversation, with every document
@@ -207,9 +207,8 @@ making the final decision:
   no scripts or programs.
 - **Writes** Markdown files only, under `docs/architecture/<name>/` (a system,
   feature or migration), and only where you agree.
-- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud CLIs, or writes code, IaC or
-  pipeline files. No `plan`,
-  `apply` or deploy.
+- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud command-line tools, or writes code, IaC or
+  pipeline files. It never deploys anything.
 
 The privacy policy and the issue tracker are linked from the plugin's listing.
 

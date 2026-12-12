@@ -73,7 +73,7 @@ other build-time parts aren't runtime components.
 - `managed_scheduler`: Amazon EventBridge Scheduler, Cloud Scheduler
 - `managed_secrets`: AWS KMS, Azure Key Vault, Google Secret Manager, AWS Secrets Manager, AWS Systems Manager Parameter Store
 - `object_storage`: Amazon EFS, Azure Blob Storage, Google Cloud Storage, Cloudflare R2, Amazon S3, Hetzner Object Storage
-- `paas`: AWS App Runner, Azure App Service, Google App Engine, Fly.io, AWS Elastic Beanstalk, Heroku, AWS Transfer Family, Render
+- `paas`: AWS App Runner, Azure App Service, Google App Engine, Fly, AWS Elastic Beanstalk, Heroku, AWS Transfer Family, Render
 - `serverless_functions`: AWS Lambda, Azure Functions, Cloud Run functions, Cloudflare Workers, Scaleway Serverless Functions
 - `static_site`: AWS Amplify Hosting, Azure Static Web Apps, Firebase Hosting, Netlify
 

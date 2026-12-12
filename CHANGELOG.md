@@ -3,6 +3,21 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.2] — 2026-12-12
+
+Second pass for the Claude plugin directory check. No change to what the
+plugin does.
+
+### Changed
+- **Skills refer to each other by name.** "The `extend` skill file" replaces
+  `../extend/SKILL.md`; the check read relative paths as links.
+- **Repo scan without package-manager names.** Manifests are described by
+  language, and the skip list by kind of folder.
+- **No domain-like product names.** Fly.io is now Fly, and draw.io is now Draw-io.
+- **No `$ARGUMENTS` placeholder** in `design` and `extend`; the request is
+  still passed in.
+- **README** no longer mentions `plan`, `apply` or a CLI.
+
 ## [1.2.1] — 2026-12-12
 
 Plugin text adjusted for the Claude plugin directory policy. No change to

@@ -101,5 +101,5 @@ flowchart LR
 If the user asks for something else, offer:
 - **Structurizr DSL** — for teams who maintain a C4 model long term.
 - **D2** — nicer automatic layouts.
-- **draw.io XML** — for editing in diagrams.net; use plain shapes and labels.
+- **Draw-io XML** — for editing in the Draw-io diagram editor; use plain shapes and labels.
 State that provider icon sets can be applied in those tools by the user.
