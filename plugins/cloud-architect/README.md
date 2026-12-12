@@ -195,7 +195,7 @@ making the final decision:
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
 | A diagram doesn't render | Ask it to fix that diagram; Mermaid versions differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
-| Something else | Open an issue in the project repository (the plugin's homepage) |
+| Something else | Open an issue in the project's issue tracker, linked from the plugin's listing |
 
 ## What it reads and runs
 
