@@ -26,8 +26,9 @@ self-reported.
 
 ## 1. Current state
 - **From the codebase** (when the repo is available): scan it as described in
-  `../interview/references/repo-scan.md` (relative to this skill's base
-  directory, like every `../` path here), then read
+  `repo-scan.md` in the `interview` skill's references folder (the `interview`
+  folder sits next to this skill's folder, as do the other skills named
+  here), then read
   the entry points and data access to confirm. Record what you read with
   `file:line` references.
 - **From the user** (always): what runs where (servers, VMs, databases with
@@ -111,7 +112,7 @@ give the same content in chat if the user wants no files:
 | `diagrams.md` | Current state, each intermediate state, and the target (container views), plus the data migration flow |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
-(`../diagram/SKILL.md`, "Check before finishing") and fix
+(the `diagram` skill file, "Check before finishing") and fix
 anything that fails.
 
 ADRs for a migration include the strategy for each critical workload, the data
@@ -121,7 +122,7 @@ differences between source and target before the switch", "Partners keep the
 same SFTP hostname and credentials".
 
 Before finishing, run the consistency check (step 6 of `design` if it is
-loaded; otherwise Read `../design/references/consistency.md`, section 5)
+loaded; otherwise Read `consistency.md` in the `design` skill's references folder, section 5)
 on the target and on each intermediate state, with a recovery table per state
 that runs in production. Then check: every workload has a strategy and a "because"; every
 data store has a migration method and its downtime; every phase has a rollback

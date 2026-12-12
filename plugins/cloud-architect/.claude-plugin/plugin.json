@@ -1,7 +1,7 @@
 {
   "name": "cloud-architect",
   "displayName": "Cloud Architect",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Cloud architecture sized to what your team can run, with data residency built in: options mapped to AWS, Azure, GCP, Kubernetes or EU sovereign providers (Hetzner, OVHcloud, Scaleway, STACKIT, IONOS), team-fit scoring, diagrams, ADRs with fitness criteria and a CTO decision brief. Covers new systems, features in existing code and migrations. Reads code, never writes it.",
   "author": {
     "name": "Mohammed R",
