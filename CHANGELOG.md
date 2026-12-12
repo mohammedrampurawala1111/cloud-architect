@@ -3,6 +3,17 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.3] — 2026-12-14
+
+Third pass for the Claude plugin directory check. No change to the skills.
+
+### Changed
+- **No email addresses** in `plugin.json` or `marketplace.json`; contact is
+  through the support link.
+- **No duplicate `repository` field** in `plugin.json`; `homepage` has the same
+  address.
+- **README** no longer names the `homepage` field.
+
 ## [1.2.2] — 2026-12-12
 
 Second pass for the Claude plugin directory check. No change to what the
