@@ -26,6 +26,13 @@ self-reported.
 **No codebase?** This skill needs an existing codebase to read. If there is
 none, say so and offer the `design` workflow instead.
 
+## First step: load the scan procedure
+When there is a repository, your first tool call is a Read of `repo-scan.md`,
+the scan procedure. To find it, start at this skill's base directory, go up one
+folder to the plugin's skills, then into `interview` and its `references`
+folder. Read it, together with any other plugin file you need, before you Glob,
+Grep or Read anything in the user's repository, and follow it for the scan.
+
 ## 1. The feature
 From the request and the conversation: what the feature does, who uses it,
 expected load and data, latency or availability needs, and constraints
@@ -33,11 +40,9 @@ expected load and data, latency or availability needs, and constraints
 the user can't answer, assume and list the assumptions.
 
 ## 2. The existing system (as-is), with evidence
-Scan the repository as described in
-`repo-scan.md` in the `interview` skill's references folder (the `interview`
-folder sits next to this skill's folder, as do the other skills named here;
-Glob calls in
-one turn, then the manifests in the next).
+Scan the repository following `repo-scan.md` (loaded in the first step; the
+other skills named here are also folders next to this skill's folder): Glob
+calls in one turn, then the manifests in the next.
 
 Then read the code that matters for this feature in **one batch of parallel
 Read calls** (about 10 files at most): the entry points, the module closest to

@@ -11,6 +11,9 @@ plugin does.
 ### Changed
 - **Skills refer to each other by name.** "The `extend` skill file" replaces
   `../extend/SKILL.md`; the check read relative paths as links.
+- **`migrate` and `extend` load the scan procedure first.** Without a path the
+  model skipped `repo-scan.md` in a test run, so both skills now make reading
+  it the first step, before any search of the repository.
 - **Repo scan without package-manager names.** Manifests are described by
   language, and the skip list by kind of folder.
 - **No domain-like product names.** Fly.io is now Fly, and draw.io is now Draw-io.
