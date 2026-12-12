@@ -95,7 +95,7 @@ customer's.
 ## 5. Regional and sovereign providers
 For the chosen option show the hyperscaler mapping in the target region (plus
 its sovereign offering at R2) and, where they exist, at least one provider
-headquartered in the jurisdiction. Use the `capability-map` skill's provider map (`${CLAUDE_PLUGIN_ROOT}/skills/capability-map/references/provider-map.md`)
+headquartered in the jurisdiction. Use the `capability-map` skill's provider map (`../capability-map/references/provider-map.md`, relative to this skill's base directory)
 ("Regional and sovereign providers"). For jurisdictions it doesn't cover, name
 local providers only if you are sure they exist and offer the service; otherwise
 say "check local providers (verify)". **Never invent a service.** If a provider

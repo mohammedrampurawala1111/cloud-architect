@@ -47,14 +47,17 @@ self-reported.
 7. **Fit the platform that exists.** With an org profile, anything outside its
    guardrails is an explicit exception with its own ADR.
 
+Paths starting with `../` are relative to this skill's base directory: they
+point to sibling skills in this plugin.
+
 ## Existing system? Route first
 - The user wants to **add a feature, integration or service to an existing
   codebase** (or the request is about "our app", "this repo", "the existing
   system") → follow `cloud-architect:extend` instead of this workflow.
 - The user wants to **move, re-platform, modernise or replace an existing or
   on-premises system** → follow `cloud-architect:migrate`.
-Load the one you need with a Read of `${CLAUDE_PLUGIN_ROOT}/skills/extend/SKILL.md`
-or `${CLAUDE_PLUGIN_ROOT}/skills/migrate/SKILL.md`, in the same turn as any
+Load the one you need with a Read of `../extend/SKILL.md`
+or `../migrate/SKILL.md`, in the same turn as any
 other file you need. They use this skill's step 4 (team fit), step 6 (consistency) and its ADR and
 diagram rules. Everything else below is for new systems.
 
@@ -77,12 +80,12 @@ Triggers (each adds its skill, in any mode except Quick):
 **Load what you need in one turn, with parallel Read calls** (not the Skill
 tool, which loads one at a time): right after deciding the mode, Read every
 triggered file together, plus any reference file you need:
-- `${CLAUDE_PLUGIN_ROOT}/skills/data-residency/SKILL.md` (and its
+- `../data-residency/SKILL.md` (and its
   `references/regulations.md` in the same turn)
-- `${CLAUDE_PLUGIN_ROOT}/skills/decision-brief/SKILL.md`
+- `../decision-brief/SKILL.md`
 
-Follow them as if loaded; `${CLAUDE_PLUGIN_ROOT}` inside them is the same
-folder. Don't work from memory of them. Don't load `team-fit`,
+Follow them as if loaded; a `../` path inside them is relative to their own
+folder, so it resolves to the same sibling skills. Don't work from memory of them. Don't load `team-fit`,
 `capability-map`, `diagram` or `adr`, or their reference files: what this skill
 needs from them is below. With no trigger and no org profile, read nothing and
 go straight to the workflow.
@@ -328,7 +331,7 @@ user to pick: follow `decision-brief`. Otherwise ask the user to choose.
 | `controls.md` | From `data-residency` | Full (trigger) |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
-(`${CLAUDE_PLUGIN_ROOT}/skills/diagram/SKILL.md`, "Check before finishing") and fix
+(`../diagram/SKILL.md`, "Check before finishing") and fix
 anything that fails. In Quick mode write only `README.md`, and only if the
 user wants files.
 
