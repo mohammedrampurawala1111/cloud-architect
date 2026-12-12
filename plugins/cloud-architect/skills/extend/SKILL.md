@@ -34,7 +34,8 @@ the user can't answer, assume and list the assumptions.
 
 ## 2. The existing system (as-is), with evidence
 Scan the repository as described in
-`${CLAUDE_PLUGIN_ROOT}/skills/interview/references/repo-scan.md` (Glob calls in
+`../interview/references/repo-scan.md` (relative to this skill's base
+directory, like every `../` path here; Glob calls in
 one turn, then the manifests in the next).
 
 Then read the code that matters for this feature in **one batch of parallel
@@ -90,7 +91,7 @@ stay in a region) and the org guardrails if there is a profile.
 
 ## 4. Team fit and guardrails
 Apply the team-fit rules (step 4 of `design` if it is loaded; otherwise Read
-`${CLAUDE_PLUGIN_ROOT}/skills/team-fit/references/scoring.md`)
+`../team-fit/references/scoring.md`)
 with one option per design, listing the **existing components plus the new
 ones**, so the verdict reflects the whole system the team will run after the
 change. Show the team-fit block in its exact format. With an org profile or stated
@@ -132,7 +133,7 @@ give the same content in chat if the user wants no files:
 | `adr/NNNN-*.md` | One ADR per significant decision (continue an existing `adr/` folder's numbering), each with a "because" tied to a requirement or an existing pattern, and fitness criteria |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
-(`${CLAUDE_PLUGIN_ROOT}/skills/diagram/SKILL.md`, "Check before finishing") and fix
+(`../diagram/SKILL.md`, "Check before finishing") and fix
 anything that fails.
 
 **Fitness criteria** for a feature check that it follows the system's rules,
@@ -144,7 +145,7 @@ State the rough cost delta once (in the options) and refer to it elsewhere,
 so the figures can't disagree.
 
 Before finishing, run the consistency check (step 6 of `design` if it is
-loaded; otherwise Read `${CLAUDE_PLUGIN_ROOT}/skills/design/references/consistency.md`, section 5)
+loaded; otherwise Read `../design/references/consistency.md`, section 5)
 on the to-be design, with the recovery table covering every store the feature
 adds or changes. Then check: every pattern claim has a file reference or
 "(inferred)"; option A is present; every new component names the requirement

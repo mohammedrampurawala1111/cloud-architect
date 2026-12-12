@@ -26,16 +26,16 @@ From the manifests, sort dependencies into roles (examples, not a full list):
 
 | Role | Typical dependencies |
 |---|---|
-| Web framework | express, fastify, @nestjs/core, next, django, flask, fastapi, spring-boot-starter-web, gin, echo, ASP.NET Core, rails, laravel |
-| Data store | pg, postgres, psycopg, pgx, npgsql, mysql2, mongodb, mongoose, @aws-sdk/client-dynamodb, @azure/cosmos, oracledb, ojdbc, elasticsearch |
+| Web framework | express, fastify, NestJS, next, django, flask, fastapi, spring-boot-starter-web, gin, echo, ASP.NET Core, rails, laravel |
+| Data store | pg, postgres, psycopg, pgx, npgsql, mysql2, mongodb, mongoose, AWS SDK DynamoDB client, Azure Cosmos DB client, oracledb, ojdbc, elasticsearch |
 | ORM / migrations | prisma, typeorm, sequelize, drizzle-orm, knex, sqlalchemy, alembic, hibernate, JPA, Entity Framework, gorm |
 | Cache | redis, ioredis, go-redis, memcached |
-| Messaging / jobs | @aws-sdk/client-sqs, -sns, -eventbridge, -kinesis, kafkajs, confluent-kafka, spring-kafka, amqplib, pika, bullmq, celery, @google-cloud/pubsub, @azure/service-bus, nats |
-| Object storage | @aws-sdk/client-s3, @google-cloud/storage, @azure/storage-blob |
-| Cloud | @aws-sdk/*, boto3, aws-sdk-go → AWS · @azure/*, azure-* → Azure · @google-cloud/*, google-cloud-* → GCP |
+| Messaging / jobs | AWS SDK SQS, SNS, EventBridge or Kinesis clients, kafkajs, confluent-kafka, spring-kafka, amqplib, pika, bullmq, celery, Google Cloud Pub/Sub client, Azure Service Bus client, nats |
+| Object storage | AWS SDK S3 client, Google Cloud Storage client, Azure Blob Storage client |
+| Cloud | any AWS SDK or boto3 → AWS · any Azure SDK → Azure · any Google Cloud client library → GCP |
 | Auth | passport, next-auth, jose, auth0, Clerk, Keycloak, Spring Security, Cognito clients |
 | Integrations | SES, SendGrid, nodemailer, Postmark, Twilio, Stripe, Slack |
-| Observability | @opentelemetry/*, dd-trace, prom-client, Sentry, New Relic, pino, winston |
+| Observability | OpenTelemetry SDKs, dd-trace, prom-client, Sentry, New Relic, pino, winston |
 
 ## 3. Report
 

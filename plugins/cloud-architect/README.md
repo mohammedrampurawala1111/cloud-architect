@@ -32,7 +32,7 @@ makes a design survivable for a small team and buildable by someone else:
   foreign-jurisdiction flags and control requirements for the laws in scope.
 
 Measured against plain Claude on 20 scenarios, 3 runs each, with the same
-prompts, Sonnet as the model and a blind Opus judge. [`evals/RESULTS.md`](https://github.com/mohammedrampurawala1111/cloud-architect/blob/main/evals/RESULTS.md)
+prompts, Sonnet as the model and a blind Opus judge. `evals/RESULTS.md` in the project repository
 has the method and caveats.
 
 | | With cloud-architect | Plain Claude |
@@ -55,22 +55,8 @@ about three times as often as plain Claude's. The strictest rubric still sends
 back 10 of 57, mostly for a cost or recovery figure that
 doesn't match its mechanism.
 
-## Install
+## Where it works
 
-From the Claude plugin directory once it's listed, or from GitHub in Claude Code:
-
-```bash
-/plugin marketplace add mohammedrampurawala1111/cloud-architect
-/plugin install cloud-architect@cloud-architect-marketplace
-```
-
-Try it without installing, from a clone of the repository:
-
-```bash
-claude --plugin-dir ./plugins/cloud-architect
-```
-
-**Where it works:**
 - **Claude Code** (CLI, desktop and IDE extensions): reads the repository
   read-only and writes the design to `docs/architecture/<name>/`. Built and
   tested here.
@@ -189,15 +175,15 @@ Without a profile the plugin designs freely and says so.
 ## Examples
 
 Complete runs of this release, each the `docs/architecture/<system>/` folder it
-wrote, unedited. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
+wrote, unedited, in the `examples/` folder of the project repository. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
 making the final decision:
 
 | Example | Scenario |
 |---|---|
-| [startup-saas](https://github.com/mohammedrampurawala1111/cloud-architect/tree/main/examples/startup-saas/) | 3-person TypeScript team, B2B scheduling SaaS |
-| [eu-fintech-payments](https://github.com/mohammedrampurawala1111/cloud-architect/tree/main/examples/eu-fintech-payments/) | German payments platform under DORA, EU-only |
-| [iot-telemetry-pipeline](https://github.com/mohammedrampurawala1111/cloud-architect/tree/main/examples/iot-telemetry-pipeline/) | 20k devices, real-time alerting, 13-month history |
-| [ml-inference-api](https://github.com/mohammedrampurawala1111/cloud-architect/tree/main/examples/ml-inference-api/) | Fine-tuned 8B model behind a public API |
+| startup-saas | 3-person TypeScript team, B2B scheduling SaaS |
+| eu-fintech-payments | German payments platform under DORA, EU-only |
+| iot-telemetry-pipeline | 20k devices, real-time alerting, 13-month history |
+| ml-inference-api | Fine-tuned 8B model behind a public API |
 
 ## Troubleshooting
 
@@ -209,7 +195,7 @@ making the final decision:
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
 | A diagram doesn't render | Ask it to fix that diagram; Mermaid versions differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
-| Something else | Open an issue: https://github.com/mohammedrampurawala1111/cloud-architect/issues |
+| Something else | Open an issue in the project repository (the plugin's homepage) |
 
 ## What it reads and runs
 
@@ -218,15 +204,14 @@ making the final decision:
   to find the tools your team uses (IaC, containers, Kubernetes, CI/CD,
   runbooks) and, for `extend` and `migrate`, how the existing code is built.
 - **Runs** nothing: the plugin is instructions and reference data only, with
-  no scripts, programs, hooks or MCP servers.
+  no scripts or programs.
 - **Writes** Markdown files only, under `docs/architecture/<name>/` (a system,
   feature or migration), and only where you agree.
-- **Never** uses credentials, calls MCP servers or cloud APIs, bundles hooks or
-  telemetry, makes network calls, runs cloud CLIs, or writes code, IaC or
+- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud CLIs, or writes code, IaC or
   pipeline files. No `plan`,
   `apply` or deploy.
 
-Privacy policy: [PRIVACY.md](https://github.com/mohammedrampurawala1111/cloud-architect/blob/main/PRIVACY.md). Support: [GitHub issues](https://github.com/mohammedrampurawala1111/cloud-architect/issues).
+The privacy policy and the issue tracker are linked from the plugin's listing.
 
 ## Limitations
 
@@ -248,15 +233,8 @@ Privacy policy: [PRIVACY.md](https://github.com/mohammedrampurawala1111/cloud-ar
 
 ## Development
 
-The eval suite (scenarios, graders, harness, sample repository) lives on the
-[`dev` branch](https://github.com/mohammedrampurawala1111/cloud-architect/tree/dev); `main` holds only the plugin, the examples
-and the results. From a clone of `main`:
-
-```bash
-claude plugin validate ./plugins/cloud-architect
-```
-
-See [CHANGELOG.md](https://github.com/mohammedrampurawala1111/cloud-architect/blob/main/CHANGELOG.md).
+The eval suite, release notes and development instructions are in the
+project repository.
 
 ## Licence
 

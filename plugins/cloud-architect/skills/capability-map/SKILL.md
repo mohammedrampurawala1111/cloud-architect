@@ -10,7 +10,7 @@ portable and makes lock-in visible.
 
 ## How to use
 1. Describe each component as a capability from the list below
-   (e.g. `compute.containers.managed`, `data.relational`).
+   (e.g. `compute-containers-managed`, `data-relational`).
 2. When the provider is chosen, look the capability up in
    `references/provider-map.md` and pick the product.
 3. For each mapped component, record a **portability rating**:
@@ -28,56 +28,56 @@ portable and makes lock-in visible.
 ## Capability vocabulary
 
 **Compute**
-- `compute.functions` — event-driven serverless functions
-- `compute.containers.managed` — run containers without managing a cluster
-- `compute.paas` — managed web app platform (push code, platform runs it)
-- `compute.kubernetes` — managed Kubernetes cluster
-- `compute.vm` — virtual machines / VM scale sets
-- `compute.batch` — batch / long-running jobs
-- `compute.workflow` — orchestration of multi-step processes / sagas
+- `compute-functions` — event-driven serverless functions
+- `compute-containers-managed` — run containers without managing a cluster
+- `compute-paas` — managed web app platform (push code, platform runs it)
+- `compute-kubernetes` — managed Kubernetes cluster
+- `compute-vm` — virtual machines / VM scale sets
+- `compute-batch` — batch / long-running jobs
+- `compute-workflow` — orchestration of multi-step processes / sagas
 
 **Data**
-- `data.relational` — SQL database (PostgreSQL / MySQL / SQL Server)
-- `data.relational.global` — horizontally scalable / globally distributed SQL
-- `data.document` — document / key-value NoSQL
-- `data.cache` — in-memory cache (Redis-compatible)
-- `data.object` — object / blob storage
-- `data.search` — full-text search
-- `data.vector` — vector search for embeddings
-- `data.warehouse` — analytical warehouse
-- `data.timeseries` — time-series storage
+- `data-relational` — SQL database (PostgreSQL / MySQL / SQL Server)
+- `data-relational-global` — horizontally scalable / globally distributed SQL
+- `data-document` — document / key-value NoSQL
+- `data-cache` — in-memory cache (Redis-compatible)
+- `data-object` — object / blob storage
+- `data-search` — full-text search
+- `data-vector` — vector search for embeddings
+- `data-warehouse` — analytical warehouse
+- `data-timeseries` — time-series storage
 
 **Messaging & integration**
-- `msg.queue` — point-to-point queue
-- `msg.pubsub` — publish/subscribe topics, fan-out
-- `msg.eventbus` — event routing with rules/filters
-- `msg.stream` — ordered, replayable event stream (Kafka-style)
-- `int.scheduler` — cron / scheduled triggers
+- `msg-queue` — point-to-point queue
+- `msg-pubsub` — publish/subscribe topics, fan-out
+- `msg-eventbus` — event routing with rules/filters
+- `msg-stream` — ordered, replayable event stream (Kafka-style)
+- `int-scheduler` — cron / scheduled triggers
 
 **Edge & networking**
-- `net.cdn` — content delivery
-- `net.lb` — L7 load balancer / ingress
-- `net.apigw` — API gateway (auth, rate limiting, keys)
-- `net.waf` — web application firewall
-- `net.dns` — managed DNS
-- `net.private` — private networking (VPC/VNet, private endpoints, NAT)
+- `net-cdn` — content delivery
+- `net-lb` — L7 load balancer / ingress
+- `net-apigw` — API gateway (auth, rate limiting, keys)
+- `net-waf` — web application firewall
+- `net-dns` — managed DNS
+- `net-private` — private networking (VPC/VNet, private endpoints, NAT)
 
 **Identity & security**
-- `sec.user-auth` — end-user authentication (sign-up, social, SSO)
-- `sec.workload-identity` — service identities, roles, least privilege
-- `sec.secrets` — secrets store
-- `sec.kms` — key management / encryption keys
+- `sec-user-auth` — end-user authentication (sign-up, social, SSO)
+- `sec-workload-identity` — service identities, roles, least privilege
+- `sec-secrets` — secrets store
+- `sec-kms` — key management / encryption keys
 
 **Operations**
-- `ops.logs`, `ops.metrics`, `ops.traces` — observability (prefer OpenTelemetry)
-- `ops.ci-cd` — build and deploy pipelines
-- `ops.iac` — infrastructure as code
-- `ops.registry` — container / artifact registry
-- `ops.backup` — backups and point-in-time restore
+- `ops-logs`, `ops-metrics`, `ops-traces` — observability (prefer OpenTelemetry)
+- `ops-ci-cd` — build and deploy pipelines
+- `ops-iac` — infrastructure as code
+- `ops-registry` — container / artifact registry
+- `ops-backup` — backups and point-in-time restore
 
 **AI**
-- `ai.llm` — hosted foundation models
-- `ai.ml-platform` — training / hosting custom models
+- `ai-llm` — hosted foundation models
+- `ai-ml-platform` — training / hosting custom models
 
 ## Before finalising
 Product names, features and regional availability change. Mark any product
