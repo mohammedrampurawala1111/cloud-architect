@@ -24,11 +24,17 @@ in the conversation as Markdown sections with the same headings, and say once
 that files weren't written. Skip repo scanning and say the team profile is
 self-reported.
 
+## First step: load the scan procedure
+When there is a repository, your first tool call is a Read of `repo-scan.md`,
+the scan procedure. To find it, start at this skill's base directory, go up one
+folder to the plugin's skills, then into `interview` and its `references`
+folder. Read it, together with any other plugin file you need, before you Glob,
+Grep or Read anything in the user's repository, and follow it for the scan.
+
 ## 1. Current state
-- **From the codebase** (when the repo is available): scan it as described in
-  `repo-scan.md` in the `interview` skill's references folder (the `interview`
-  folder sits next to this skill's folder, as do the other skills named
-  here), then read
+- **From the codebase** (when the repo is available): scan it following `repo-scan.md` (loaded in
+  the first step; the other skills named here are also folders next to this
+  skill's folder), then read
   the entry points and data access to confirm. Record what you read with
   `file:line` references.
 - **From the user** (always): what runs where (servers, VMs, databases with
