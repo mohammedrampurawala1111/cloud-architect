@@ -57,7 +57,7 @@ doesn't match its mechanism.
 
 ## Where it works
 
-- **Claude Code** (terminal, desktop and IDE extensions): reads the repository
+- **Claude Code:** reads the repository
   read-only and writes the design to `docs/architecture/<name>/`. Built and
   tested here.
 - **Claude chat and Cowork:** answers in the conversation, with every document
@@ -69,19 +69,20 @@ It's instructions and reference data only, with no scripts to run.
 
 ## How to use
 
-Just ask in Claude Code, or start a skill directly with its command. The
+Just ask in Claude Code, or name the skill you want ("use the cloud-architect
+migrate skill"). The
 plugin picks the workflow, asks what it needs, and writes the design.
 
 | You want | Say, for example | You get |
 |---|---|---|
-| Architecture for a new system | "Help me architect a booking API for 200 clinics. We're 4 Python developers, no on-call." or `/cloud-architect:design booking API` | `docs/architecture/<system>/`: `README.md`, `options.md`, `diagrams.md`, `adr/` |
+| Architecture for a new system | "Help me architect a booking API for 200 clinics. We're 4 Python developers, no on-call." | `docs/architecture/<system>/`: `README.md`, `options.md`, `diagrams.md`, `adr/` |
 | A quick sketch | "quick: architecture for a URL shortener" | One recommendation and one alternative, in chat |
 | A plan your CTO decides on | "…and my CTO makes the final call" | Also `decision-brief.md`, a one-page brief with a sign-off block |
 | A regulated or region-bound system | Name the countries or the rules: "customers in Germany, health data", "PCI DSS" | Also `controls.md`: regions per data category, data-flow map, control requirements |
-| A feature in your existing code | Open the repo, then "Design how to add SMS notifications to this codebase" or `/cloud-architect:extend SMS notifications` | `docs/architecture/<feature>/`: as-is and to-be, what changes where, ADRs |
-| A migration | "Design the migration of our on-prem Java app and Oracle database to AWS" or `/cloud-architect:migrate` | Also `migration.md`: phases, data method, cut-over, rollback |
+| A feature in your existing code | Open the repo, then "Design how to add SMS notifications to this codebase" | `docs/architecture/<feature>/`: as-is and to-be, what changes where, ADRs |
+| A migration | "Design the migration of our on-prem Java app and Oracle database to AWS" | Also `migration.md`: phases, data method, cut-over, rollback |
 | To record the decision | "The CTO chose B, on condition we hire a platform engineer by Q3" | The brief is ticked, ADRs become Accepted, conditions become fitness criteria |
-| Just the team check | `/cloud-architect:team-fit` | Your team's complexity budget and a verdict per option |
+| Just the team check | "Can my team run option B?" | Your team's complexity budget and a verdict per option |
 
 **What happens after you ask**
 
@@ -136,20 +137,19 @@ for migrations, `migration.md`. A feature design goes to
 
 ### Skills
 
-| Skill | Command | Purpose |
-|---|---|---|
-| design | `/cloud-architect:design [what you're building]` | Full workflow; also starts on "help me architect X" |
-| extend | `/cloud-architect:extend [the feature]` | Design a feature that fits an existing codebase |
-| migrate | `/cloud-architect:migrate [the system]` | Migration architecture: phases, data, cut-over, rollback |
-| interview | `/cloud-architect:interview` | Requirements, org profile, repo evidence and team profile |
-| team-fit | `/cloud-architect:team-fit` | Budget and option verdicts |
-| decision-brief | `/cloud-architect:decision-brief` | One-page brief for the CTO; records the decision afterwards |
-| data-residency | `/cloud-architect:data-residency` | Residency, sovereignty and control requirements for any region |
-| capability-map | `/cloud-architect:capability-map` | Neutral blocks ↔ AWS / Azure / GCP / Kubernetes / regional providers |
-| diagram | `/cloud-architect:diagram` | Mermaid diagrams, validated |
-| adr | `/cloud-architect:adr` | Architecture Decision Records, including exception ADRs |
+| Skill | Purpose |
+|---|---|
+| design | Full workflow; also starts on "help me architect X" |
+| extend | Design a feature that fits an existing codebase |
+| migrate | Migration architecture: phases, data, cut-over, rollback |
+| interview | Requirements, org profile, repo evidence and team profile |
+| team-fit | Budget and option verdicts |
+| decision-brief | One-page brief for the CTO; records the decision afterwards |
+| data-residency | Residency, sovereignty and control requirements for any region |
+| capability-map | Neutral blocks ↔ AWS / Azure / GCP / Kubernetes / regional providers |
+| diagram | Mermaid diagrams, validated |
+| adr | Architecture Decision Records, including exception ADRs |
 
-It adds an estimated 1,100 tokens to each session (skill descriptions).
 
 ## Org profile (optional)
 
@@ -189,7 +189,7 @@ making the final decision:
 
 | Problem | What to do |
 |---|---|
-| The plugin didn't start | Start it directly: `/cloud-architect:design`, `/cloud-architect:extend` or `/cloud-architect:migrate`, followed by what you're building |
+| The plugin didn't start | Name the skill: "use the cloud-architect design skill" (or extend, or migrate), followed by what you're building |
 | The team score or a verdict looks wrong | Check the "Reasoning" line under the budget: it lists each team fact it used. Correct the fact ("we do have an on-call rotation", "two of us know Kubernetes well") and ask it to re-score |
 | It recommends something your platform team doesn't allow | Add `.cloud-architect/org.yaml` (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
@@ -207,7 +207,7 @@ making the final decision:
   no scripts or programs.
 - **Writes** Markdown files only, under `docs/architecture/<name>/` (a system,
   feature or migration), and only where you agree.
-- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud command-line tools, or writes code, IaC or
+- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud tooling, or writes code, IaC or
   pipeline files. It never deploys anything.
 
 The privacy policy and the issue tracker are linked from the plugin's listing.
