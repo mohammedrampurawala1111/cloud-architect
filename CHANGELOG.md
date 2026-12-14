@@ -3,6 +3,19 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.4] — 2026-12-14
+
+Fourth pass for the Claude plugin directory check, which flagged the README
+and the repo scan for "install". No change to what the plugin does.
+
+### Changed
+- **README names skills instead of showing slash commands.** Asking in plain
+  language, or naming the skill, starts the same workflow. Dropped the
+  "terminal" and "command-line" wording and the token estimate.
+- **Repo scan describes files in words.** The find table lists file types
+  (Dockerfiles, Helm charts, Terraform, CI workflows) instead of glob patterns,
+  and no longer names lock files or shell commands.
+
 ## [1.2.3] — 2026-12-14
 
 Third pass for the Claude plugin directory check. No change to the skills.

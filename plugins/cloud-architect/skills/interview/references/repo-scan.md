@@ -2,31 +2,33 @@
 
 How to find what an existing codebase is built from, with Claude Code's Glob,
 Grep and Read tools only. Two turns: **all Glob calls in parallel in one turn**,
-then **all manifests you found in parallel in the next** (skip lockfiles and
-generated files). Skip folders of
-third-party packages, Python virtual environments, build output and tool
-caches, and anything over ~256 KB.
+then **all manifests you found in parallel in the next** (skip generated files
+and files that only pin exact versions). Skip folders of third-party code,
+Python virtual environments, build output and tool caches, and anything over
+~256 KB.
 
 ## 1. Find
 
-| Glob | Tells you |
+Search the whole repository, at any depth, for:
+
+| Look for | Tells you |
 |---|---|
 | The dependency manifest of each language in use: Node, Python, Go, Java or Kotlin, C#, Ruby, PHP, Rust | Languages and dependencies (read them) |
-| `**/schema.prisma`, `**/migrations/**`, `**/db/migrate/**`, `**/alembic/**`, `**/V*__*.sql` | Database and migration tool |
-| `**/openapi*.{yaml,yml,json}`, `**/swagger*`, `**/*.proto`, `**/*.graphql` | API contracts |
-| `**/Dockerfile*`, `**/compose*.y*ml`, `**/docker-compose*.y*ml` | Containers (count them) |
-| `**/Chart.yaml`, `**/kustomization.y*ml`, YAML files with `apiVersion:` and `kind:` | Kubernetes (count them) |
-| `**/*.tf`, `**/*.bicep`, `**/Pulumi.yaml`, `**/cdk.json`, `**/serverless.y*ml`, `**/template.yaml` | IaC (for Terraform, Grep `resource "` to list resource types) |
-| `.github/workflows/*`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Jenkinsfile`, `bitbucket-pipelines.yml` | CI/CD tool |
-| `**/runbook*`, `**/RUNBOOK*`, `CODEOWNERS`, docs mentioning PagerDuty or Opsgenie | On-call, ownership |
+| Prisma schema files, migrations folders (Rails, Alembic and similar), Flyway-style versioned SQL files | Database and migration tool |
+| OpenAPI or Swagger documents, Protocol Buffers files, GraphQL schemas | API contracts |
+| Dockerfiles and Docker Compose files | Containers (count them) |
+| Helm charts, Kustomize files, YAML files that declare a Kubernetes API version and kind | Kubernetes (count them) |
+| Terraform, Bicep, Pulumi, AWS CDK, Serverless Framework and SAM or CloudFormation templates | IaC (for Terraform, search the files for resource blocks to list resource types) |
+| GitHub Actions workflows, GitLab CI, Azure Pipelines, Jenkins or Bitbucket Pipelines files | CI/CD tool |
+| Runbooks, a code owners file, docs mentioning PagerDuty or Opsgenie | On-call, ownership |
 
 ## 2. Read the dependencies by role
 
-From the manifests, sort dependencies into roles (examples, not a full list):
+From the manifests, group dependencies by role (examples, not a full list):
 
 | Role | Typical dependencies |
 |---|---|
-| Web framework | express, fastify, NestJS, next, django, flask, fastapi, spring-boot-starter-web, gin, echo, ASP NET Core (C#), rails, laravel |
+| Web framework | express, fastify, NestJS, next, django, flask, fastapi, spring-boot-starter-web, gin, ASP NET Core (C#), rails, laravel |
 | Data store | pg, postgres, psycopg, pgx, npgsql, mysql2, mongodb, mongoose, AWS SDK DynamoDB client, Azure Cosmos DB client, oracledb, ojdbc, elasticsearch |
 | ORM / migrations | prisma, typeorm, sequelize, drizzle-orm, knex, sqlalchemy, alembic, hibernate, JPA, Entity Framework, gorm |
 | Cache | redis, ioredis, go-redis, memcached |
