@@ -3,6 +3,10 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.5] — 2026-12-16
+
+Republished for a fresh directory check. The plugin is the same as 1.2.4.
+
 ## [1.2.4] — 2026-12-14
 
 Fourth pass for the Claude plugin directory check, which flagged the README
