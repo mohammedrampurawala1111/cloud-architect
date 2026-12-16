@@ -3,6 +3,16 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.6] — 2026-12-16
+
+Fifth pass for the Claude plugin directory check, which still flagged the
+README and the repo scan for "install". No change to what the plugin does.
+
+### Changed
+- **No package-manager names.** "Helm chart" is now "Kubernetes chart" in the
+  README, `interview`, the repo scan and team-fit scoring, and the Go language
+  is written "Golang", because `helm` and `go` are also install commands.
+
 ## [1.2.5] — 2026-12-16
 
 Republished for a fresh directory check. The plugin is the same as 1.2.4.

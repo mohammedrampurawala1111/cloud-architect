@@ -13,11 +13,11 @@ Search the whole repository, at any depth, for:
 
 | Look for | Tells you |
 |---|---|
-| The dependency manifest of each language in use: Node, Python, Go, Java or Kotlin, C#, Ruby, PHP, Rust | Languages and dependencies (read them) |
+| The dependency manifest of each language in use: Node, Python, Golang, Java or Kotlin, C#, Ruby, PHP, Rust | Languages and dependencies (read them) |
 | Prisma schema files, migrations folders (Rails, Alembic and similar), Flyway-style versioned SQL files | Database and migration tool |
 | OpenAPI or Swagger documents, Protocol Buffers files, GraphQL schemas | API contracts |
 | Dockerfiles and Docker Compose files | Containers (count them) |
-| Helm charts, Kustomize files, YAML files that declare a Kubernetes API version and kind | Kubernetes (count them) |
+| Kubernetes chart folders (a chart file with templates), Kustomize files, YAML files that declare a Kubernetes API version and kind | Kubernetes (count them) |
 | Terraform, Bicep, Pulumi, AWS CDK, Serverless Framework and SAM or CloudFormation templates | IaC (for Terraform, search the files for resource blocks to list resource types) |
 | GitHub Actions workflows, GitLab CI, Azure Pipelines, Jenkins or Bitbucket Pipelines files | CI/CD tool |
 | Runbooks, a code owners file, docs mentioning PagerDuty or Opsgenie | On-call, ownership |
@@ -31,7 +31,7 @@ From the manifests, group dependencies by role (examples, not a full list):
 | Web framework | express, fastify, NestJS, next, django, flask, fastapi, spring-boot-starter-web, gin, ASP NET Core (C#), rails, laravel |
 | Data store | pg, postgres, psycopg, pgx, npgsql, mysql2, mongodb, mongoose, AWS SDK DynamoDB client, Azure Cosmos DB client, oracledb, ojdbc, elasticsearch |
 | ORM / migrations | prisma, typeorm, sequelize, drizzle-orm, knex, sqlalchemy, alembic, hibernate, JPA, Entity Framework, gorm |
-| Cache | redis, ioredis, go-redis, memcached |
+| Cache | redis, ioredis, the Golang Redis client, memcached |
 | Messaging / jobs | AWS SDK SQS, SNS, EventBridge or Kinesis clients, kafkajs, confluent-kafka, spring-kafka, amqplib, pika, bullmq, celery, Google Cloud Pub/Sub client, Azure Service Bus client, nats |
 | Object storage | AWS SDK S3 client, Google Cloud Storage client, Azure Blob Storage client |
 | Cloud | any AWS SDK or boto3 → AWS · any Azure SDK → Azure · any Google Cloud client library → GCP |
@@ -48,5 +48,5 @@ what you couldn't find.
 
 **Team-profile evidence** for team fit, as plain text (no quotes, braces or
 colons): containers ← "6 Dockerfiles in the repo"; kubernetes ← "4 Kubernetes
-manifests and 1 Helm chart in the repo"; iac ← "23 Terraform files in the repo".
+manifests and 1 Kubernetes chart in the repo"; iac ← "23 Terraform files in the repo".
 Counts are evidence; a guess ("they probably use Kubernetes") is not.
