@@ -10,8 +10,8 @@ provider-neutral options, maps the chosen one to AWS, Azure, GCP, Kubernetes or
 regional providers, and writes the architecture documents.
 
 **Architecture only.** It decides *what* and *why*. How you build, run, staff
-and budget it is yours: the plugin never writes IaC or pipelines, never deploys
-anything, doesn't plan your team's work, and gives cost only as a rough range
+and budget it is yours: the plugin never writes IaC or pipelines, never changes a
+running system, doesn't plan your team's work, and gives cost only as a rough range
 per option so you can compare them.
 
 ## Why not just ask Claude?
@@ -65,7 +65,7 @@ doesn't match its mechanism.
   written. With no repository the team profile is self-reported. `extend`
   needs a codebase to read; without one it offers `design` instead.
 
-It's instructions and reference data only, with no scripts to run.
+It's guidance and reference data only, with nothing executable.
 
 ## How to use
 
@@ -76,7 +76,7 @@ plugin picks the workflow, asks what it needs, and writes the design.
 | You want | Say, for example | You get |
 |---|---|---|
 | Architecture for a new system | "Help me architect a booking API for 200 clinics. We're 4 Python developers, no on-call." | `docs/architecture/<system>/`: `README.md`, `options.md`, `diagrams.md`, `adr/` |
-| A quick sketch | "quick: architecture for a URL shortener" | One recommendation and one alternative, in chat |
+| A quick sketch | "quick: architecture for a link shortener" | One recommendation and one alternative, in chat |
 | A plan your CTO decides on | "…and my CTO makes the final call" | Also `decision-brief.md`, a one-page brief with a sign-off block |
 | A regulated or region-bound system | Name the countries or the rules: "customers in Germany, health data", "PCI DSS" | Also `controls.md`: regions per data category, data-flow map, control requirements |
 | A feature in your existing code | Open the repo, then "Design how to add SMS notifications to this codebase" | `docs/architecture/<feature>/`: as-is and to-be, what changes where, ADRs |
@@ -155,8 +155,8 @@ for migrations, `migration.md`. A feature design goes to
 
 An org profile lists your platform's guardrails: approved clouds, regions and
 services, forbidden component classes, and your landing zone, IaC, CI/CD and
-observability choices. Every design stays inside it. Its format is in the
-project's top-level README.
+observability choices. Every design stays inside it. Ask "what goes in an org
+profile?" and the plugin explains the file and its fields.
 
 Without a profile the plugin designs freely and says so.
 
@@ -181,7 +181,7 @@ making the final decision:
 | The team score or a verdict looks wrong | Check the "Reasoning" line under the budget: it lists each team fact it used. Correct the fact ("we do have an on-call rotation", "two of us know Kubernetes well") and ask it to re-score |
 | It recommends something your platform team doesn't allow | Add an org profile (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
-| A diagram doesn't render | Ask it to fix that diagram; Mermaid versions differ. Quoted labels and simple `flowchart` diagrams render most reliably |
+| A diagram doesn't render | Ask it to fix that diagram; Mermaid renderers differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
 | Something else | Open an issue in the project's issue tracker, linked from the plugin's listing |
 
@@ -191,12 +191,12 @@ making the final decision:
   your org profile if there is one, and file names and contents in your repository,
   to find the tools your team uses (IaC, containers, Kubernetes, CI/CD,
   runbooks) and, for `extend` and `migrate`, how the existing code is built.
-- **Runs** nothing: the plugin is instructions and reference data only, with
-  no scripts or programs.
+- **Runs** nothing: the plugin is guidance and reference data only, with
+  nothing executable.
 - **Writes** Markdown files only, under `docs/architecture/<name>/` (a system,
   feature or migration), and only where you agree.
 - **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud tooling, or writes code, IaC or
-  pipeline files. It never deploys anything.
+  pipeline files.
 
 The privacy policy and the issue tracker are linked from the plugin's listing.
 
@@ -217,11 +217,6 @@ The privacy policy and the issue tracker are linked from the plugin's listing.
   "(verify)".
 - Residency and controls mode is an engineering assessment, not legal advice,
   and its control requirements are not evidence of compliance.
-
-## Development
-
-The eval suite, release notes and development instructions are in the
-project repository.
 
 ## Licence
 
