@@ -103,7 +103,7 @@ plugin picks the workflow, asks what it needs, and writes the design.
 - **Describe your team.** Size, skills on a 0-3 scale (none / some / solid /
   expert) and whether anyone is on call. The recommendation depends on it.
 - **Want it in chat only?** Say "don't write any files".
-- **Have platform rules?** Add `.cloud-architect/org.yaml` (below), or state
+- **Have platform rules?** Use an org profile (below), or state
   them in the request ("AWS only, eu-west-1, no self-hosted databases").
 - **Want to change something?** Ask: "use Azure instead", "drop option C",
   "make it EU-only". It updates the design and the ADRs.
@@ -114,7 +114,7 @@ plugin picks the workflow, asks what it needs, and writes the design.
 |---|---|
 | Team-aware budget | Fixed rules score the team's operational complexity budget (1-5) and checks each option: within / at limit / exceeds. Each factor shows its evidence (e.g. "12 Kubernetes charts in `deploy/`") or is marked self-reported. |
 | Kubernetes pushback | Options above the budget are rejected or flagged with what would have to change (hires, skills, on-call). |
-| Org guardrails | Every option is checked against `.cloud-architect/org.yaml` (approved clouds, regions, services, forbidden component classes). Each exception needs an exception ADR signed off by the org owner. |
+| Org guardrails | Every option is checked against your org profile (approved clouds, regions, services, forbidden component classes). Each exception needs an exception ADR signed off by the org owner. |
 | Capabilities first | Designs in neutral building blocks, then maps them to products with a portability rating per component. |
 | Quality attributes | Availability and latency targets with error budgets, RPO/RTO and the recovery approach they imply, scaling limits, all consistent with the team's on-call. Properties of the design, not an operating plan. |
 | Rough cost | A monthly range per option with its main cost drivers, enough to compare options. No cost tables; detailed costing is yours. |
@@ -153,22 +153,10 @@ for migrations, `migration.md`. A feature design goes to
 
 ## Org profile (optional)
 
-Put your platform's guardrails in `.cloud-architect/org.yaml` in your repo
-and every design stays inside them:
-
-```yaml
-org:
-  name: Acme
-  clouds: [aws]
-  regions: [eu-central-1, eu-west-1]
-  approved_services: [ECS on Fargate, Lambda, RDS for PostgreSQL, SQS, S3, CloudFront]
-  forbidden_classes: [self_hosted_database]
-  platform:
-    landing_zone: AWS Control Tower, one account per environment
-    iac: terraform
-    ci_cd: github_actions
-    observability: datadog
-```
+An org profile lists your platform's guardrails: approved clouds, regions and
+services, forbidden component classes, and your landing zone, IaC, CI/CD and
+observability choices. Every design stays inside it. Its format is in the
+project's top-level README.
 
 Without a profile the plugin designs freely and says so.
 
@@ -191,7 +179,7 @@ making the final decision:
 |---|---|
 | The plugin didn't start | Name the skill: "use the cloud-architect design skill" (or extend, or migrate), followed by what you're building |
 | The team score or a verdict looks wrong | Check the "Reasoning" line under the budget: it lists each team fact it used. Correct the fact ("we do have an on-call rotation", "two of us know Kubernetes well") and ask it to re-score |
-| It recommends something your platform team doesn't allow | Add `.cloud-architect/org.yaml` (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
+| It recommends something your platform team doesn't allow | Add an org profile (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
 | A diagram doesn't render | Ask it to fix that diagram; Mermaid versions differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
@@ -200,7 +188,7 @@ making the final decision:
 ## What it reads and runs
 
 - **Reads**, with Claude Code's Read, Glob and Grep tools only:
-  `.cloud-architect/org.yaml`, and file names and contents in your repository,
+  your org profile if there is one, and file names and contents in your repository,
   to find the tools your team uses (IaC, containers, Kubernetes, CI/CD,
   runbooks) and, for `extend` and `migrate`, how the existing code is built.
 - **Runs** nothing: the plugin is instructions and reference data only, with
@@ -217,7 +205,7 @@ The privacy policy and the issue tracker are linked from the plugin's listing.
 - Designs new systems, features in existing codebases, and migrations.
   Auditing an existing estate, checking an implementation against the design,
   and planning the build or the team's operations are out of scope.
-- The repository scan works from file names and declared dependencies, then
+- The repository scan works from file names and the libraries a project lists, then
   reads the code to confirm; unusual stacks may be missed.
 - Output is a design for human review, not a production sign-off.
 - Team skills are self-reported unless the repository shows evidence; the
