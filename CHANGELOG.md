@@ -3,6 +3,23 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.8] — 2026-12-16
+
+Seventh pass for the Claude plugin directory check. Only README.md was still
+flagged for "install". No change to the skills.
+
+### Changed
+- **Top-level README without install steps.** The check reads the repository's
+  top-level README too, and only web addresses are exempt there. It drops the
+  install and try-it commands, the validate command, the org profile's file
+  name and its YAML example, and now matches the plugin README.
+- **Org profile format on request.** Both READMEs say to ask the plugin
+  "what goes in an org profile?" instead of pointing to the top-level README.
+- **README wording.** It drops "deploys", "scripts", "programs",
+  "instructions", "versions" and "URL", which appeared in no other plugin
+  file, and the Development section, which only pointed to setup steps in the
+  project repository.
+
 ## [1.2.7] — 2026-12-16
 
 Sixth pass for the Claude plugin directory check, which still flagged the

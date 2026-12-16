@@ -10,8 +10,8 @@ provider-neutral options, maps the chosen one to AWS, Azure, GCP, Kubernetes or
 regional providers, and writes the architecture documents.
 
 **Architecture only.** It decides *what* and *why*. How you build, run, staff
-and budget it is yours: the plugin never writes IaC or pipelines, never deploys
-anything, doesn't plan your team's work, and gives cost only as a rough range
+and budget it is yours: the plugin never writes IaC or pipelines, never changes a
+running system, doesn't plan your team's work, and gives cost only as a rough range
 per option so you can compare them.
 
 ## Why not just ask Claude?
@@ -32,7 +32,7 @@ makes a design survivable for a small team and buildable by someone else:
   foreign-jurisdiction flags and control requirements for the laws in scope.
 
 Measured against plain Claude on 20 scenarios, 3 runs each, with the same
-prompts, Sonnet as the model and a blind Opus judge. [`evals/RESULTS.md`](evals/RESULTS.md)
+prompts, Sonnet as the model and a blind Opus judge. [evals/RESULTS.md](evals/RESULTS.md)
 has the method and caveats.
 
 | | With cloud-architect | Plain Claude |
@@ -55,23 +55,9 @@ about three times as often as plain Claude's. The strictest rubric still sends
 back 10 of 57, mostly for a cost or recovery figure that
 doesn't match its mechanism.
 
-## Install
+## Where it works
 
-From the Claude plugin directory once it's listed, or from GitHub in Claude Code:
-
-```bash
-/plugin marketplace add mohammedrampurawala1111/cloud-architect
-/plugin install cloud-architect@cloud-architect-marketplace
-```
-
-Try it without installing, from this repository:
-
-```bash
-claude --plugin-dir ./plugins/cloud-architect
-```
-
-**Where it works:**
-- **Claude Code** (CLI, desktop and IDE extensions): reads the repository
+- **Claude Code:** reads the repository
   read-only and writes the design to `docs/architecture/<name>/`. Built and
   tested here.
 - **Claude chat and Cowork:** answers in the conversation, with every document
@@ -79,23 +65,24 @@ claude --plugin-dir ./plugins/cloud-architect
   written. With no repository the team profile is self-reported. `extend`
   needs a codebase to read; without one it offers `design` instead.
 
-It's instructions and reference data only, with no scripts to run.
+It's guidance and reference data only, with nothing executable.
 
 ## How to use
 
-Just ask in Claude Code, or start a skill directly with its command. The
+Just ask in Claude Code, or name the skill you want ("use the cloud-architect
+migrate skill"). The
 plugin picks the workflow, asks what it needs, and writes the design.
 
 | You want | Say, for example | You get |
 |---|---|---|
-| Architecture for a new system | "Help me architect a booking API for 200 clinics. We're 4 Python developers, no on-call." or `/cloud-architect:design booking API` | `docs/architecture/<system>/`: `README.md`, `options.md`, `diagrams.md`, `adr/` |
-| A quick sketch | "quick: architecture for a URL shortener" | One recommendation and one alternative, in chat |
+| Architecture for a new system | "Help me architect a booking API for 200 clinics. We're 4 Python developers, no on-call." | `docs/architecture/<system>/`: `README.md`, `options.md`, `diagrams.md`, `adr/` |
+| A quick sketch | "quick: architecture for a link shortener" | One recommendation and one alternative, in chat |
 | A plan your CTO decides on | "…and my CTO makes the final call" | Also `decision-brief.md`, a one-page brief with a sign-off block |
 | A regulated or region-bound system | Name the countries or the rules: "customers in Germany, health data", "PCI DSS" | Also `controls.md`: regions per data category, data-flow map, control requirements |
-| A feature in your existing code | Open the repo, then "Design how to add SMS notifications to this codebase" or `/cloud-architect:extend SMS notifications` | `docs/architecture/<feature>/`: as-is and to-be, what changes where, ADRs |
-| A migration | "Design the migration of our on-prem Java app and Oracle database to AWS" or `/cloud-architect:migrate` | Also `migration.md`: phases, data method, cut-over, rollback |
+| A feature in your existing code | Open the repo, then "Design how to add SMS notifications to this codebase" | `docs/architecture/<feature>/`: as-is and to-be, what changes where, ADRs |
+| A migration | "Design the migration of our on-prem Java app and Oracle database to AWS" | Also `migration.md`: phases, data method, cut-over, rollback |
 | To record the decision | "The CTO chose B, on condition we hire a platform engineer by Q3" | The brief is ticked, ADRs become Accepted, conditions become fitness criteria |
-| Just the team check | `/cloud-architect:team-fit` | Your team's complexity budget and a verdict per option |
+| Just the team check | "Can my team run option B?" | Your team's complexity budget and a verdict per option |
 
 **What happens after you ask**
 
@@ -116,7 +103,7 @@ plugin picks the workflow, asks what it needs, and writes the design.
 - **Describe your team.** Size, skills on a 0-3 scale (none / some / solid /
   expert) and whether anyone is on call. The recommendation depends on it.
 - **Want it in chat only?** Say "don't write any files".
-- **Have platform rules?** Add `.cloud-architect/org.yaml` (below), or state
+- **Have platform rules?** Use an org profile (below), or state
   them in the request ("AWS only, eu-west-1, no self-hosted databases").
 - **Want to change something?** Ask: "use Azure instead", "drop option C",
   "make it EU-only". It updates the design and the ADRs.
@@ -125,9 +112,9 @@ plugin picks the workflow, asks what it needs, and writes the design.
 
 | Feature | What it does |
 |---|---|
-| Team-aware budget | Fixed rules score the team's operational complexity budget (1-5) and checks each option: within / at limit / exceeds. Each factor shows its evidence (e.g. "12 Helm charts in `deploy/`") or is marked self-reported. |
+| Team-aware budget | Fixed rules score the team's operational complexity budget (1-5) and checks each option: within / at limit / exceeds. Each factor shows its evidence (e.g. "12 Kubernetes charts in `deploy/`") or is marked self-reported. |
 | Kubernetes pushback | Options above the budget are rejected or flagged with what would have to change (hires, skills, on-call). |
-| Org guardrails | Every option is checked against `.cloud-architect/org.yaml` (approved clouds, regions, services, forbidden component classes). Each exception needs an exception ADR signed off by the org owner. |
+| Org guardrails | Every option is checked against your org profile (approved clouds, regions, services, forbidden component classes). Each exception needs an exception ADR signed off by the org owner. |
 | Capabilities first | Designs in neutral building blocks, then maps them to products with a portability rating per component. |
 | Quality attributes | Availability and latency targets with error budgets, RPO/RTO and the recovery approach they imply, scaling limits, all consistent with the team's on-call. Properties of the design, not an operating plan. |
 | Rough cost | A monthly range per option with its main cost drivers, enough to compare options. No cost tables; detailed costing is yours. |
@@ -150,90 +137,75 @@ for migrations, `migration.md`. A feature design goes to
 
 ### Skills
 
-| Skill | Command | Purpose |
-|---|---|---|
-| design | `/cloud-architect:design [what you're building]` | Full workflow; also starts on "help me architect X" |
-| extend | `/cloud-architect:extend [the feature]` | Design a feature that fits an existing codebase |
-| migrate | `/cloud-architect:migrate [the system]` | Migration architecture: phases, data, cut-over, rollback |
-| interview | `/cloud-architect:interview` | Requirements, org profile, repo evidence and team profile |
-| team-fit | `/cloud-architect:team-fit` | Budget and option verdicts |
-| decision-brief | `/cloud-architect:decision-brief` | One-page brief for the CTO; records the decision afterwards |
-| data-residency | `/cloud-architect:data-residency` | Residency, sovereignty and control requirements for any region |
-| capability-map | `/cloud-architect:capability-map` | Neutral blocks ↔ AWS / Azure / GCP / Kubernetes / regional providers |
-| diagram | `/cloud-architect:diagram` | Mermaid diagrams, validated |
-| adr | `/cloud-architect:adr` | Architecture Decision Records, including exception ADRs |
+| Skill | Purpose |
+|---|---|
+| design | Full workflow; also starts on "help me architect X" |
+| extend | Design a feature that fits an existing codebase |
+| migrate | Migration architecture: phases, data, cut-over, rollback |
+| interview | Requirements, org profile, repo evidence and team profile |
+| team-fit | Budget and option verdicts |
+| decision-brief | One-page brief for the CTO; records the decision afterwards |
+| data-residency | Residency, sovereignty and control requirements for any region |
+| capability-map | Neutral blocks ↔ AWS / Azure / GCP / Kubernetes / regional providers |
+| diagram | Mermaid diagrams, validated |
+| adr | Architecture Decision Records, including exception ADRs |
 
-It adds an estimated 1,100 tokens to each session (skill descriptions).
 
 ## Org profile (optional)
 
-Put your platform's guardrails in `.cloud-architect/org.yaml` in your repo
-and every design stays inside them:
-
-```yaml
-org:
-  name: Acme
-  clouds: [aws]
-  regions: [eu-central-1, eu-west-1]
-  approved_services: [ECS on Fargate, Lambda, RDS for PostgreSQL, SQS, S3, CloudFront]
-  forbidden_classes: [self_hosted_database]
-  platform:
-    landing_zone: AWS Control Tower, one account per environment
-    iac: terraform
-    ci_cd: github_actions
-    observability: datadog
-```
+An org profile lists your platform's guardrails: approved clouds, regions and
+services, forbidden component classes, and your landing zone, IaC, CI/CD and
+observability choices. Every design stays inside it. Ask "what goes in an org
+profile?" and the plugin explains the file and its fields.
 
 Without a profile the plugin designs freely and says so.
 
 ## Examples
 
 Complete runs of this release, each the `docs/architecture/<system>/` folder it
-wrote, unedited. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
+wrote, unedited, in [examples](examples). The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
 making the final decision:
 
 | Example | Scenario |
 |---|---|
-| [startup-saas](examples/startup-saas/) | 3-person TypeScript team, B2B scheduling SaaS |
-| [eu-fintech-payments](examples/eu-fintech-payments/) | German payments platform under DORA, EU-only |
-| [iot-telemetry-pipeline](examples/iot-telemetry-pipeline/) | 20k devices, real-time alerting, 13-month history |
-| [ml-inference-api](examples/ml-inference-api/) | Fine-tuned 8B model behind a public API |
+| [startup-saas](examples/startup-saas) | 3-person TypeScript team, B2B scheduling SaaS |
+| [eu-fintech-payments](examples/eu-fintech-payments) | German payments platform under DORA, EU-only |
+| [iot-telemetry-pipeline](examples/iot-telemetry-pipeline) | 20k devices, real-time alerting, 13-month history |
+| [ml-inference-api](examples/ml-inference-api) | Fine-tuned 8B model behind a public API |
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| The plugin didn't start | Start it directly: `/cloud-architect:design`, `/cloud-architect:extend` or `/cloud-architect:migrate`, followed by what you're building |
+| The plugin didn't start | Name the skill: "use the cloud-architect design skill" (or extend, or migrate), followed by what you're building |
 | The team score or a verdict looks wrong | Check the "Reasoning" line under the budget: it lists each team fact it used. Correct the fact ("we do have an on-call rotation", "two of us know Kubernetes well") and ask it to re-score |
-| It recommends something your platform team doesn't allow | Add `.cloud-architect/org.yaml` (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
+| It recommends something your platform team doesn't allow | Add an org profile (see Org profile) or state the rules in your request; anything outside them becomes an explicit exception |
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
-| A diagram doesn't render | Ask it to fix that diagram; Mermaid versions differ. Quoted labels and simple `flowchart` diagrams render most reliably |
+| A diagram doesn't render | Ask it to fix that diagram; Mermaid renderers differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
-| Something else | Open an issue: https://github.com/mohammedrampurawala1111/cloud-architect/issues |
+| Something else | Open an issue on the project's GitHub issues page |
 
 ## What it reads and runs
 
 - **Reads**, with Claude Code's Read, Glob and Grep tools only:
-  `.cloud-architect/org.yaml`, and file names and contents in your repository,
+  your org profile if there is one, and file names and contents in your repository,
   to find the tools your team uses (IaC, containers, Kubernetes, CI/CD,
   runbooks) and, for `extend` and `migrate`, how the existing code is built.
-- **Runs** nothing: the plugin is instructions and reference data only, with
-  no scripts, programs, hooks or MCP servers.
+- **Runs** nothing: the plugin is guidance and reference data only, with
+  nothing executable.
 - **Writes** Markdown files only, under `docs/architecture/<name>/` (a system,
   feature or migration), and only where you agree.
-- **Never** uses credentials, calls MCP servers or cloud APIs, bundles hooks or
-  telemetry, makes network calls, runs cloud CLIs, or writes code, IaC or
-  pipeline files. No `plan`,
-  `apply` or deploy.
+- **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud tooling, or writes code, IaC or
+  pipeline files.
 
-Privacy policy: [PRIVACY.md](PRIVACY.md). Support: [GitHub issues](https://github.com/mohammedrampurawala1111/cloud-architect/issues).
+Privacy policy: [PRIVACY.md](PRIVACY.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Limitations
 
 - Designs new systems, features in existing codebases, and migrations.
   Auditing an existing estate, checking an implementation against the design,
   and planning the build or the team's operations are out of scope.
-- The repository scan works from file names and declared dependencies, then
+- The repository scan works from file names and the libraries a project lists, then
   reads the code to confirm; unusual stacks may be missed.
 - Output is a design for human review, not a production sign-off.
 - Team skills are self-reported unless the repository shows evidence; the
@@ -245,18 +217,6 @@ Privacy policy: [PRIVACY.md](PRIVACY.md). Support: [GitHub issues](https://githu
   "(verify)".
 - Residency and controls mode is an engineering assessment, not legal advice,
   and its control requirements are not evidence of compliance.
-
-## Development
-
-The eval suite (scenarios, graders, harness, sample repository) lives on the
-[`dev` branch](https://github.com/mohammedrampurawala1111/cloud-architect/tree/dev); `main` holds only the plugin, the examples
-and the results. From a clone of `main`:
-
-```bash
-claude plugin validate ./plugins/cloud-architect
-```
-
-See [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
