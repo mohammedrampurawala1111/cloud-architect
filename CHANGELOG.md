@@ -3,6 +3,17 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.9] — 2026-12-16
+
+Eighth pass for the Claude plugin directory check, which still flagged
+README.md. No change to the skills.
+
+### Changed
+- **No links in either README.** The relative links to the examples, eval
+  results, privacy policy, changelog and licence, and the bare
+  `evals/RESULTS.md` path, are now plain text. The top-level README and the
+  plugin README are identical.
+
 ## [1.2.8] — 2026-12-16
 
 Seventh pass for the Claude plugin directory check. Only README.md was still

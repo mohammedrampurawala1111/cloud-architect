@@ -32,8 +32,8 @@ makes a design survivable for a small team and buildable by someone else:
   foreign-jurisdiction flags and control requirements for the laws in scope.
 
 Measured against plain Claude on 20 scenarios, 3 runs each, with the same
-prompts, Sonnet as the model and a blind Opus judge. `evals/RESULTS.md` in the project repository
-has the method and caveats.
+prompts, Sonnet as the model and a blind Opus judge. The project repository's eval results
+have the method and caveats.
 
 | | With cloud-architect | Plain Claude |
 |---|---|---|
@@ -48,7 +48,7 @@ has the method and caveats.
 | Mean score | **0.97** | 0.65 |
 | Cost per design (Sonnet, chat answer) | USD 0.27 | USD 0.16 |
 
-Scored by an LLM judge (Opus) with rubrics written by the author; not a human review. Method and caveats in evals/RESULTS.md.
+Scored by an LLM judge (Opus) with rubrics written by the author; not a human review.
 
 An Opus judge using senior-SRE and principal-DevOps rubrics approves its designs
 about three times as often as plain Claude's. The strictest rubric still sends
@@ -163,7 +163,7 @@ Without a profile the plugin designs freely and says so.
 ## Examples
 
 Complete runs of this release, each the `docs/architecture/<system>/` folder it
-wrote, unedited, in the `examples/` folder of the project repository. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
+wrote, unedited, in the project repository's examples folder. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
 making the final decision:
 
 | Example | Scenario |
@@ -220,4 +220,4 @@ The privacy policy and the issue tracker are linked from the plugin's listing.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT. The licence text is in the LICENSE file.
