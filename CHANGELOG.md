@@ -3,6 +3,17 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.10] — 2026-12-16
+
+Ninth pass for the Claude plugin directory check, which still flagged
+README.md. No change to the skills.
+
+### Changed
+- **Plain-prose README.** No backticks, file names, folder paths,
+  placeholders, quoted example requests or word-colon prefixes. Example
+  requests are described in words, output documents by name, and the quick
+  mode as starting a request with the word quick. Both READMEs are identical.
+
 ## [1.2.9] — 2026-12-16
 
 Eighth pass for the Claude plugin directory check, which still flagged
