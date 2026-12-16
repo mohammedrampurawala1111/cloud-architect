@@ -33,12 +33,12 @@ that contacts an environment.
    |---|---|
    | `*.tf`, `*.tofu`, Pulumi, `*.bicep`, CDK, CloudFormation | IaC skill and tool |
    | `Dockerfile`, `compose.yaml` | Containers |
-   | Helm `Chart.yaml`, Kubernetes manifests, Kustomize, Argo CD / Flux | Kubernetes |
+   | Kubernetes chart folders (`Chart.yaml`), Kubernetes manifests, Kustomize, Argo CD / Flux | Kubernetes |
    | `.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Jenkinsfile` | CI/CD tool |
    | Provider SDKs or config in code (`boto3`, `@aws-sdk`, `azure-*`, `google-cloud-*`) | Cloud familiarity |
    | Runbooks, PagerDuty / Opsgenie mentions, `CODEOWNERS`, on-call docs | On-call, platform team |
 
-   Count, don't guess: "14 Helm charts in `deploy/`" is evidence; "they probably
+   Count, don't guess: "14 Kubernetes charts in `deploy/`" is evidence; "they probably
    use Kubernetes" is not. Show what you found and let the user correct it.
    Evidence suggests a level; the user's answer sets it. If nothing is found,
    everything stays self-reported; say so.

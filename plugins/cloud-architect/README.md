@@ -112,7 +112,7 @@ plugin picks the workflow, asks what it needs, and writes the design.
 
 | Feature | What it does |
 |---|---|
-| Team-aware budget | Fixed rules score the team's operational complexity budget (1-5) and checks each option: within / at limit / exceeds. Each factor shows its evidence (e.g. "12 Helm charts in `deploy/`") or is marked self-reported. |
+| Team-aware budget | Fixed rules score the team's operational complexity budget (1-5) and checks each option: within / at limit / exceeds. Each factor shows its evidence (e.g. "12 Kubernetes charts in `deploy/`") or is marked self-reported. |
 | Kubernetes pushback | Options above the budget are rejected or flagged with what would have to change (hires, skills, on-call). |
 | Org guardrails | Every option is checked against `.cloud-architect/org.yaml` (approved clouds, regions, services, forbidden component classes). Each exception needs an exception ADR signed off by the org owner. |
 | Capabilities first | Designs in neutral building blocks, then maps them to products with a portability rating per component. |

@@ -7,7 +7,7 @@ written here. If you disagree with a result, say why next to it; never change it
 ## 1. Team facts
 
 Collect six facts. For each, note its source: the repository or org profile
-("evidence", e.g. "12 Helm charts in deploy/") or the user ("self-reported").
+("evidence", e.g. "12 Kubernetes charts in deploy/") or the user ("self-reported").
 A fact nobody gave gets the default and goes in the Assumptions line.
 
 | Fact | Values | Default if unknown |

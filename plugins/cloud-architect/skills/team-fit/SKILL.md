@@ -78,7 +78,7 @@ the builders' choice, so these are inputs to the architecture, not
 decisions about how to build it):
 - Cloud with the highest skill score, unless constraints say otherwise.
 - IaC tool already in use; else match the team's language (Pulumi/CDK for
-  TypeScript/Python/Go/C# teams; Terraform/OpenTofu as the neutral default;
+  TypeScript/Python/Golang/C# teams; Terraform/OpenTofu as the neutral default;
   Bicep for Azure-only .NET shops).
 - CI/CD where the code already lives (GitHub Actions, GitLab CI, Azure DevOps,
   Bitbucket Pipelines, Jenkins).
