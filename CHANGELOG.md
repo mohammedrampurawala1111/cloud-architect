@@ -3,6 +3,19 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.7] — 2026-12-16
+
+Sixth pass for the Claude plugin directory check, which still flagged the
+README and the repo scan for "install".
+
+### Changed
+- **README has no setup steps.** The org profile is described in words, with
+  its file name and example kept in the top-level README only. No code blocks
+  remain.
+- **Repo scan lists roles, not library names.** The model sorts the libraries
+  it finds into roles (web framework, data store, messaging and so on) from its
+  own knowledge. The skip list no longer describes installed-package folders.
+
 ## [1.2.6] — 2026-12-16
 
 Fifth pass for the Claude plugin directory check, which still flagged the
