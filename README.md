@@ -32,8 +32,8 @@ makes a design survivable for a small team and buildable by someone else:
   foreign-jurisdiction flags and control requirements for the laws in scope.
 
 Measured against plain Claude on 20 scenarios, 3 runs each, with the same
-prompts, Sonnet as the model and a blind Opus judge. [evals/RESULTS.md](evals/RESULTS.md)
-has the method and caveats.
+prompts, Sonnet as the model and a blind Opus judge. The project repository's eval results
+have the method and caveats.
 
 | | With cloud-architect | Plain Claude |
 |---|---|---|
@@ -48,7 +48,7 @@ has the method and caveats.
 | Mean score | **0.97** | 0.65 |
 | Cost per design (Sonnet, chat answer) | USD 0.27 | USD 0.16 |
 
-Scored by an LLM judge (Opus) with rubrics written by the author; not a human review. Method and caveats in evals/RESULTS.md.
+Scored by an LLM judge (Opus) with rubrics written by the author; not a human review.
 
 An Opus judge using senior-SRE and principal-DevOps rubrics approves its designs
 about three times as often as plain Claude's. The strictest rubric still sends
@@ -163,15 +163,15 @@ Without a profile the plugin designs freely and says so.
 ## Examples
 
 Complete runs of this release, each the `docs/architecture/<system>/` folder it
-wrote, unedited, in [examples](examples). The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
+wrote, unedited, in the project repository's examples folder. The prompts are eval scenarios 01, 02, 05 and 06, with a CTO
 making the final decision:
 
 | Example | Scenario |
 |---|---|
-| [startup-saas](examples/startup-saas) | 3-person TypeScript team, B2B scheduling SaaS |
-| [eu-fintech-payments](examples/eu-fintech-payments) | German payments platform under DORA, EU-only |
-| [iot-telemetry-pipeline](examples/iot-telemetry-pipeline) | 20k devices, real-time alerting, 13-month history |
-| [ml-inference-api](examples/ml-inference-api) | Fine-tuned 8B model behind a public API |
+| startup-saas | 3-person TypeScript team, B2B scheduling SaaS |
+| eu-fintech-payments | German payments platform under DORA, EU-only |
+| iot-telemetry-pipeline | 20k devices, real-time alerting, 13-month history |
+| ml-inference-api | Fine-tuned 8B model behind a public API |
 
 ## Troubleshooting
 
@@ -183,7 +183,7 @@ making the final decision:
 | You can't find the files | They're in `docs/architecture/<name>/` in the repository you're working in. Say "don't write any files" to get the answer in chat instead |
 | A diagram doesn't render | Ask it to fix that diagram; Mermaid renderers differ. Quoted labels and simple `flowchart` diagrams render most reliably |
 | The answer is too long for a quick question | Start with "quick:" for one recommendation and one alternative |
-| Something else | Open an issue on the project's GitHub issues page |
+| Something else | Open an issue in the project's issue tracker, linked from the plugin's listing |
 
 ## What it reads and runs
 
@@ -198,7 +198,7 @@ making the final decision:
 - **Never** calls cloud APIs, sends telemetry, makes network calls, runs cloud tooling, or writes code, IaC or
   pipeline files.
 
-Privacy policy: [PRIVACY.md](PRIVACY.md). Changes: [CHANGELOG.md](CHANGELOG.md).
+The privacy policy and the issue tracker are linked from the plugin's listing.
 
 ## Limitations
 
@@ -220,4 +220,4 @@ Privacy policy: [PRIVACY.md](PRIVACY.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT. The licence text is in the LICENSE file.
