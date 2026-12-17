@@ -6,7 +6,7 @@ change — verify before committing to a design. "Self-hosted" means open-source
 on any Kubernetes cluster (cloud, on-prem or a smaller provider such as Hetzner,
 OVHcloud, DigitalOcean, Scaleway).
 
-Portability: **P** portable · **A** adaptable · **L** locked (see SKILL.md).
+Portability: **P** portable · **A** adaptable · **L** locked (see the capability-map skill).
 
 ## Compute
 
@@ -133,13 +133,13 @@ Notes:
 - **Scaleway** has the broadest serverless/managed set among EU providers;
   **STACKIT** (Schwarz Group) and **IONOS** focus on managed Kubernetes,
   databases and AI inference from German data centres.
-- Always confirm region availability (e.g. Paris, Amsterdam, Warsaw,
+- Always confirm region availability (for example Paris, Amsterdam, Warsaw,
   Frankfurt, Nuremberg, Falkenstein, Helsinki) per product.
 
 ### Hyperscaler EU and sovereign offerings
 
 Other jurisdictions: check region lists per provider, and dedicated
-government or sovereign regions (e.g. AWS GovCloud (US), Azure Government,
+government or sovereign regions (for example AWS GovCloud (US), Azure Government,
 Google Cloud dedicated/partner offerings) where the rules require them (verify).
 
 | Provider | EU regions + controls (R1) | Sovereign offerings (R2) |
@@ -148,7 +148,7 @@ Google Cloud dedicated/partner offerings) where the rules require them (verify).
 | Azure | EU regions; **EU Data Boundary** for Microsoft Cloud | **Microsoft Sovereign Cloud**: Sovereign Public Cloud (EU controls, Sovereign Control Panel (verify GA), External Key Management with Managed HSM), Sovereign Private Cloud (Azure Local, Microsoft 365 Local), national partner clouds Bleu (FR) and Delos Cloud (DE) |
 | GCP | EU regions; **Google Cloud Data Boundary** (residency and access controls, down to country level) | **Google Cloud Dedicated** run by local partners: S3NS (Thales, FR; PREMI3NS SecNumCloud-qualified Dec 2025), T-Systems (DE, tiered offering (verify)); **Google Cloud Air-Gapped** |
 
-Switzerland (e.g. AWS Zurich, Azure Switzerland North, GCP Zurich), the UK and
+Switzerland (for example AWS Zurich, Azure Switzerland North, GCP Zurich), the UK and
 Norway are outside the EU: allowed only if the user's policy accepts them.
 
 ## Common cost traps by provider (name them as cost drivers)

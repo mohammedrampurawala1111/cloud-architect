@@ -12,9 +12,9 @@ identity stores, card or token vaults) appears in it.
 
 | Failure scope | RPO | RTO | Mechanism that makes it true | Components covered |
 |---|---|---|---|---|
-| One instance or zone | e.g. ~0 | 5 min | Multi-AZ synchronous standby | Primary DB, cache |
-| Whole region | e.g. 1 h | 4 h | Cross-region backup copy every hour, infrastructure redeployable from code | Primary DB, object storage, secrets |
-| Data deleted or corrupted | e.g. 5 min | 2 h | Point-in-time recovery, 14-day window | Primary DB |
+| One instance or zone | for example ~0 | 5 min | Multi-AZ synchronous standby | Primary DB, cache |
+| Whole region | for example 1 h | 4 h | Cross-region backup copy every hour, infrastructure redeployable from code | Primary DB, object storage, secrets |
+| Data deleted or corrupted | for example 5 min | 2 h | Point-in-time recovery, 14-day window | Primary DB |
 
 Rules:
 - **The RPO can't be better than the mechanism.** A daily copy means up to 24 h
@@ -37,7 +37,7 @@ cost", a per-month figure from a per-hour one, a headroom multiple) must be
 recomputed from those figures, not restated from memory.
 
 **Capacity:** for each component that scales, its stated capacity is at least
-the peak load times the headroom you claim (e.g. "4 shards × 1,000 records/s =
+the peak load times the headroom you claim (for example "4 shards × 1,000 records/s =
 4,000/s ≥ 2,000/s peak × 2"). If a surge is mentioned, the capacity covers it
 or the design says what happens instead (queueing, throttling, load shedding).
 
@@ -49,7 +49,7 @@ database, its cost appears in the range.
 
 The same components, with the same names, in every place they appear: options,
 mapping table, diagrams, data-flow and recovery tables, decision brief. A store
-named in the data-flow table (e.g. "card vault") must be in the mapping, the
+named in the data-flow table (for example "card vault") must be in the mapping, the
 diagrams and the recovery table, or not exist anywhere.
 
 ## 4. Always-required building blocks

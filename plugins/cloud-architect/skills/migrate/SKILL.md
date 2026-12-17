@@ -17,7 +17,7 @@ user.
 Glob and Grep only; never edit it, never run builds, cloud
 CLIs or migration tools. No IaC, pipelines or scripts.
 
-**No repository or project folder (e.g. Claude chat, Cowork).** If there is
+**No repository or project folder (for example Claude chat, Cowork).** If there is
 no repository or writable project folder available (for example in Claude chat
 or Cowork without a folder), do not try to write files: deliver every document
 in the conversation as Markdown sections with the same headings, and say once
@@ -25,14 +25,14 @@ that files weren't written. Skip repo scanning and say the team profile is
 self-reported.
 
 ## First step: load the scan procedure
-When there is a repository, your first tool call is a Read of `repo-scan.md`,
+When there is a repository, your first tool call is a Read of the repo-scan reference,
 the scan procedure. To find it, start at this skill's base directory, go up one
 folder to the plugin's skills, then into `interview` and its `references`
 folder. Read it, together with any other plugin file you need, before you Glob,
 Grep or Read anything in the user's repository, and follow it for the scan.
 
 ## 1. Current state
-- **From the codebase** (when the repo is available): scan it following `repo-scan.md` (loaded in
+- **From the codebase** (when the repo is available): scan it following the repo-scan reference (loaded in
   the first step; the other skills named here are also folders next to this
   skill's folder), then read
   the entry points and data access to confirm. Record what you read with
@@ -56,7 +56,7 @@ For each workload choose one, with a "because" from the facts above:
 | **Retain** | Leave where it is for now | Not worth moving yet, or blocked |
 | **Retire** | Switch it off | Nobody needs it |
 | **Rehost** | Same software on cloud VMs | Deadline first, little change capacity |
-| **Replatform** | Same code, managed runtime or database | Quick wins with low change, e.g. a managed database |
+| **Replatform** | Same code, managed runtime or database | Quick wins with low change, for example a managed database |
 | **Repurchase** | Replace with SaaS | Commodity function |
 | **Refactor** | Change the code to fit the target architecture | A requirement the current design can't meet |
 
@@ -93,7 +93,7 @@ Order the moves into **phases** (usually 2-5). For each phase:
   after the switch gets back to the old side (reverse replication, replay, or
   accept loss), and the **point of no return**: the step after which rollback
   is no longer possible, and what must be true before taking it.
-- **Exit criteria:** the measurable conditions to finish the phase (e.g. "7
+- **Exit criteria:** the measurable conditions to finish the phase (for example "7
   days on the new database with p95 within 10% of the old, zero
   reconciliation differences").
 
@@ -112,17 +112,19 @@ migration (CTO, board, "my manager decides"), Read the `decision-brief` skill
 file (a folder next to this skill's folder) and follow it: the brief covers
 the target options and the migration path, and the user doesn't pick.
 
-Write to `docs/architecture/<system-slug>/` (ask if unclear) in one turn, or
+Write to the system's architecture folder (by default a folder named after the system, inside an architecture folder under docs) (ask if unclear) in one turn, or
 give the same content in chat if the user wants no files:
 
 | File | Contents |
 |---|---|
-| `README.md` | Current state summary, assumptions, workload table, strategy per workload, target summary, recommendation and why, risks |
-| `migration.md` | The phases (what moves, coexistence, data method, cut-over, rollback, point of no return, exit criteria), the downtime per phase vs what was accepted |
-| `options.md`, `adr/` | The target architecture's options, mapping with portability, and ADRs, as in `design` |
-| `diagrams.md` | Current state, each intermediate state, and the target (container views), plus the data migration flow |
-| `decision-log.md` | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") |
-| `decision-brief.md` | Only when someone else decides, from `decision-brief` |
+| the README | Current state summary, assumptions, workload table, strategy per workload, target summary, recommendation and why, risks |
+| the migration plan | The phases (what moves, coexistence, data method, cut-over, rollback, point of no return, exit criteria), the downtime per phase vs what was accepted |
+| the options document, the `adr` folder | The target architecture's options, mapping with portability, and ADRs, as in `design` |
+| the diagrams document | Current state, each intermediate state, and the target (container views), plus the data migration flow |
+| the decision log (a Markdown file named decision-log) | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") |
+| the decision brief | Only when someone else decides, from `decision-brief` |
+
+Every document is a Markdown file named after it in lowercase with hyphens: README (capitals), options, diagrams, migration, decision-brief, decision-log and controls. Other skills and the pages look for these names.
 
 Then check every Mermaid block against the self-check in the `diagram` skill
 (the `diagram` skill file, "Check before finishing") and fix
@@ -130,12 +132,12 @@ anything that fails.
 
 ADRs for a migration include the strategy for each critical workload, the data
 migration method for each critical store, and the cut-over approach. Their
-**fitness criteria** check the result, e.g. "Zero row-count and checksum
+**fitness criteria** check the result, for example "Zero row-count and checksum
 differences between source and target before the switch", "Partners keep the
 same SFTP hostname and credentials".
 
 Before finishing, run the consistency check (step 6 of `design` if it is
-loaded; otherwise Read `consistency.md` in the `design` skill's references folder, section 5)
+loaded; otherwise Read the consistency reference in the `design` skill's references folder, section 5)
 on the target and on each intermediate state, with a recovery table per state
 that runs in production. Then check: every workload has a strategy and a "because"; every
 data store has a migration method and its downtime; every phase has a rollback

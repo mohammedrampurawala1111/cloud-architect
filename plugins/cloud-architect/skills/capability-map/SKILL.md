@@ -10,9 +10,9 @@ portable and makes lock-in visible.
 
 ## How to use
 1. Describe each component as a capability from the list below
-   (e.g. `compute-containers-managed`, `data-relational`).
+   (for example `compute-containers-managed`, `data-relational`).
 2. When the provider is chosen, look the capability up in
-   `references/provider-map.md` and pick the product.
+   the provider-map reference and pick the product.
 3. For each mapped component, record a **portability rating**:
    - **Portable** — open standard or protocol (PostgreSQL, S3 API, OCI
      containers, Kubernetes, OpenTelemetry, OIDC, AMQP/Kafka protocol).

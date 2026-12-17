@@ -1,10 +1,10 @@
 # Org guardrails (read only when there is an org profile or stated platform rules)
 
-Applies when the repo has `.cloud-architect/org.yaml` **or** the user states
+Applies when the repo has the org profile (an org YAML file in the repository's cloud-architect settings folder) **or** the user states
 platform rules in the conversation (approved clouds, regions or services,
 forbidden components).
 
-Rules come from `.cloud-architect/org.yaml` or the conversation: allowed
+Rules come from the org profile (an org YAML file in the repository's cloud-architect settings folder) or the conversation: allowed
 `clouds`, `regions`, `approved_services` (product names), `approved_classes`,
 `forbidden_classes`. Compare names ignoring case, `-` and `_`. For each
 component of each option (provider and region per option unless the component
@@ -20,22 +20,22 @@ says otherwise):
 
 A component with any failing rule needs one exception. Output:
 
-```markdown
-**Org guardrails: Acme**
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
 
-| Option | Exceptions | Verdict |
-|---|---|---|
-| A. Managed containers | 0 | fits guardrails |
-| B. Kubernetes | 2 | needs 2 exception ADRs |
-
-| Option | Component | Product | Rule | Why it needs an exception |
-|---|---|---|---|---|
-| B. Kubernetes | Cluster | EKS | approved services | EKS is not on the approved list |
-| B. Kubernetes | Queue | SQS | region | us-east-1 is not an approved region |
-```
+> **Org guardrails: Acme**
+>
+> | Option | Exceptions | Verdict |
+> |---|---|---|
+> | A. Managed containers | 0 | fits guardrails |
+> | B. Kubernetes | 2 | needs 2 exception ADRs |
+>
+> | Option | Component | Product | Rule | Why it needs an exception |
+> |---|---|---|---|---|
+> | B. Kubernetes | Cluster | EKS | approved services | EKS is not on the approved list |
+> | B. Kubernetes | Queue | SQS | region | us-east-1 is not an approved region |
 
 Each exception needs an exception ADR signed off by the org owner, or a change
-to the design (see `design` → `references/guardrails.md`).
+to the design (see `design` → the guardrails reference).
 
 Give `provider` and `region` per option (override per component), and
 `global: true` for edge services with no region (CDN, DNS).

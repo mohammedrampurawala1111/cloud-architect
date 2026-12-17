@@ -14,7 +14,7 @@ let them correct it. Mark each **Likely** (a stated fact triggers it) or
 |---|---|---|
 | Users or customers in the EU/EEA | GDPR | NIS2 (if in a listed sector and medium or large), EU Cyber Resilience Act (if you ship a product with software) |
 | Users in the UK | UK GDPR | Cyber Essentials (UK public-sector customers) |
-| US consumers | State privacy laws (e.g. CCPA/CPRA for California residents) | COPPA (children under 13) |
+| US consumers | State privacy laws (for example CCPA/CPRA for California residents) | COPPA (children under 13) |
 | Health data | HIPAA (US), GDPR special-category data (EU), My Health Records Act (AU, for My Health Record data) | HITRUST (if US enterprise health customers ask) |
 | Card payments | PCI DSS | Reduced scope if a hosted payment page or tokenisation provider is used |
 | Payments or fintech in India | RBI payment-data storage rule, DPDP Act | PCI DSS |
@@ -25,7 +25,7 @@ let them correct it. Mark each **Likely** (a stated fact triggers it) or
 | Energy, transport, water, health providers, digital infrastructure, managed IT services in the EU | NIS2 | Sector rules from the national transposition |
 | Users in Brazil / China / India / other listed countries | The local law in the table below | Its residency or transfer rule for your data categories |
 | Children's data, biometrics, location tracking | The privacy law of each user region, with stricter consent and impact-assessment duties | Age verification |
-| No personal data at all (e.g. public prices, telemetry without identifiers) | None for residency | Frameworks still asked by customers (SOC 2, ISO 27001) |
+| No personal data at all (for example public prices, telemetry without identifiers) | None for residency | Frameworks still asked by customers (SOC 2, ISO 27001) |
 
 Default for a B2B SaaS with no other signal: the privacy law of each user region
 plus "Possibly SOC 2 / ISO 27001 (customer procurement)".
@@ -37,8 +37,8 @@ plus "Possibly SOC 2 / ISO 27001 (customer procurement)".
 | EU / EEA | GDPR | No general localisation; transfers outside the EEA need an adequacy decision, SCCs or BCRs plus a transfer assessment | Keep personal data in EEA regions unless a transfer mechanism is in place; remote support access from outside counts as a transfer |
 | United Kingdom | UK GDPR, Data Protection Act 2018 | Like GDPR; UK adequacy regulations, IDTA or the UK Addendum to SCCs | UK or adequate-country regions; treat EU↔UK flows as transfers to document |
 | Switzerland | revFADP (2023) | Transfers to countries without adequate protection need safeguards | Swiss or adequate-country regions |
-| United States | No general federal law; sector laws (HIPAA health, GLBA finance, COPPA children); state laws (e.g. California CCPA/CPRA and other state privacy acts) | Few residency rules; public-sector and defence workloads can require US-only, US-person-operated environments (FedRAMP, ITAR, CJIS) | Pick US regions; GovCloud-type regions for federal/defence; per-state consent and deletion features |
-| Canada | PIPEDA; provincial laws (e.g. Quebec Law 25) | Transfers allowed with accountability; Quebec requires an assessment before personal data leaves the province (verify details); some public-sector bodies require local storage (verify) | Canadian regions for public sector and Quebec-heavy data |
+| United States | No general federal law; sector laws (HIPAA health, GLBA finance, COPPA children); state laws (for example California CCPA/CPRA and other state privacy acts) | Few residency rules; public-sector and defence workloads can require US-only, US-person-operated environments (FedRAMP, ITAR, CJIS) | Pick US regions; GovCloud-type regions for federal/defence; per-state consent and deletion features |
+| Canada | PIPEDA; provincial laws (for example Quebec Law 25) | Transfers allowed with accountability; Quebec requires an assessment before personal data leaves the province (verify details); some public-sector bodies require local storage (verify) | Canadian regions for public sector and Quebec-heavy data |
 | Brazil | LGPD | Transfers need an adequacy decision, standard clauses or other listed mechanisms | São Paulo regions or documented transfers |
 | India | DPDP Act 2023 (rules notified 2025, phased in (verify)); RBI payment-data directive | DPDP allows transfers except to countries the government restricts; **payment system data must be stored only in India** (RBI) | Indian regions for payments data; keep the transfer-restriction list in review |
 | China | PIPL, Data Security Law, Cybersecurity Law | Critical information infrastructure operators and large processors must store data in China; exports need a security assessment, standard contract or certification | Separate China deployment with a local operator; no shared global control plane (verify current thresholds) |
@@ -66,7 +66,7 @@ for high-risk processing, and processor contracts covering the regions used.
 |---|---|---|
 | ISO/IEC 27001:2022 (+ 27017 cloud, 27018 PII in cloud, 27701 privacy) | Any organisation; certifies the ISMS | Asset inventory (IaC), access control and reviews, encryption, logging and monitoring, backup and restore tests, supplier management. The design enables controls; certification is process work |
 | SOC 2 (Type I/II) | Service organisations, mainly US customers | Change management via CI/CD, least privilege, audit logs with retention, encryption, availability monitoring, vendor list |
-| PCI DSS v4.0.x | Anyone storing, processing or transmitting card data | Minimise scope (hosted payment pages or tokenisation), segment the cardholder data environment, strong cryptography, quarterly scans, file-integrity and log monitoring |
+| PCI DSS version 4 | Anyone storing, processing or transmitting card data | Minimise scope (hosted payment pages or tokenisation), segment the cardholder data environment, strong cryptography, quarterly scans, file-integrity and log monitoring |
 | HIPAA (+ HITRUST) | US health data (PHI) | Business associate agreements with every provider and SaaS, encryption, audit logging, access controls, backup/contingency plan |
 | NIS2 | EU essential and important entities (energy, transport, banking, health, digital infrastructure, managed ICT services, public administration, others) | Risk management measures (incident handling, continuity and backups, supply-chain security, secure development, MFA, encryption); incident reporting: early warning within 24 h, notification within 72 h. Transposition varies by member state (verify the national law) |
 | DORA | EU financial entities (applies since 17 Jan 2025) | ICT third-party register; tested exit strategy per critical provider (prefer Portable components); concentration-risk analysis; major-incident reporting; resilience and threat-led testing. Critical ICT providers (incl. major hyperscalers) are under direct EU oversight since Nov 2025, which does not move the entity's own duties |
@@ -75,7 +75,7 @@ for high-risk processing, and processor contracts covering the regions used.
 | NIST CSF 2.0 / SP 800-53 | US-origin control frameworks, widely used | Map controls to the design: identify, protect, detect, respond, recover, govern |
 | CMMC 2.0 | US defence supply chain | Controlled unclassified information in compliant environments (often GovCloud-type), NIST SP 800-171 controls |
 | C5 (Germany, BSI) | Cloud providers serving German public sector and others | Choose C5-attested services; same control themes as ISO 27001 |
-| SecNumCloud (France, ANSSI) | French public sector and sensitive data | Qualified offerings only (e.g. S3NS PREMI3NS, OVHcloud qualified offers); check which services are in scope (verify) |
+| SecNumCloud (France, ANSSI) | French public sector and sensitive data | Qualified offerings only (for example S3NS PREMI3NS, OVHcloud qualified offers); check which services are in scope (verify) |
 | ENS (Spain) | Spanish public sector | ENS-certified services at the required category |
 | IRAP / Essential Eight (Australia) | Australian government | IRAP-assessed services; Essential Eight hardening (patching, MFA, backups, application control) |
 | Cyber Essentials (UK) | UK public-sector suppliers | Baseline controls: firewalls, secure configuration, access control, malware protection, patching |
@@ -85,7 +85,7 @@ for high-risk processing, and processor contracts covering the regions used.
 
 | Need | Architecture response |
 |---|---|
-| Residency | Region pinning per data category, region-restricted policies (e.g. organisation policies / SCPs), no global default services for regulated data |
+| Residency | Region pinning per data category, region-restricted policies (for example organisation policies / SCPs), no global default services for regulated data |
 | Transfers | Data-flow map, encryption with customer-managed keys, documented transfer mechanism per flow |
 | Exit / portability | Portable components for critical paths; IaC for everything; tested data export |
 | Incident reporting | Centralised logs with retention, alert routing to on-call, runbooks with reporting steps and deadlines |

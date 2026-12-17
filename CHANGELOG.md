@@ -3,6 +3,22 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] — 2026-12-17
+
+First update after the plugin went live in the Claude plugin directory, whose
+check for live plugins refuses code blocks, file names that read like web
+addresses and address fields other than the homepage. No change in behaviour.
+
+### Changed
+- **No code blocks.** Templates and examples in the skills are now quoted
+  blocks with the same content.
+- **Files named in words.** Output documents, reference files, the org
+  profile and architecture folders are described by name instead of by file
+  name or path; design, extend and migrate state the file names once, in
+  words.
+- **Manifest.** Only the homepage link remains; the documentation, support and
+  privacy policy addresses are on the directory listing.
+
 ## [1.3.0] — 2026-12-17
 
 ### Added
