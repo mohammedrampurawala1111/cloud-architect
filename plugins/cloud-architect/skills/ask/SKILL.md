@@ -138,3 +138,23 @@ sections) only if the user says yes:
 
 Quote the user's original question in the entry. If nothing was decided, don't
 offer to log anything.
+
+## 7. Keep the pages current (last step, every answer)
+This step is required after every answer, including answers that changed
+nothing, whenever a tool that can list and publish pages is available. Skip it
+only when there is no such tool.
+1. Ask the page tool itself for the user's own pages (its list or search
+   action) and look for the exact title `Architecture work: <repository name>`
+   (the repository's folder name). Pages are not files: never search the
+   repository for them.
+2. **Found:** Read the `pages` skill file (a folder next to this skill's
+   folder) and follow its Architecture work section: add this question and
+   answer at the top of the page's history and update the page in place.
+3. **Not found:** end the answer with a one-line offer to keep this
+   developer's questions on a private work page. Create it only if they say
+   yes. Offer only once per conversation.
+4. **Platform decisions page:** if section 6 changed a record or the log, look
+   for `Platform decisions: <repository name>` and, if it exists, rebuild it
+   as the `pages` skill says.
+
+Never make a page for a single question or decision.

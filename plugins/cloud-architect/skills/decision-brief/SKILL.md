@@ -109,3 +109,5 @@ hire a platform engineer by Q3"):
 7. Add a decision log entry (`adr` skill, "Decision log") of the kind Status
    change, quoting how the user reported the decision, with the decider and
    any conditions.
+8. Rebuild the Platform decisions page if it exists (the `pages` skill), so
+   the decision leaves its Needs a decision list.

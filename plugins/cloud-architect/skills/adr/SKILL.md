@@ -137,6 +137,9 @@ Rules for the log:
 - With no repository or writable folder, give the entry in the conversation
   as Markdown for the user to keep.
 
+After writing records or log entries, rebuild the Platform decisions page if
+it exists (the `pages` skill).
+
 ## Rules
 - Status is **Proposed** until the decision-maker (e.g. the CTO) has decided and
   the user tells you so; then follow `decision-brief` → "Recording the decision".

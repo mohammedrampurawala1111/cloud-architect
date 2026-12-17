@@ -107,6 +107,11 @@ regression, licensing, running two systems at once), each with the design
 mitigation.
 
 ## 6. Deliverables
+**Someone else decides?** If a decision-maker other than the user approves the
+migration (CTO, board, "my manager decides"), Read the `decision-brief` skill
+file (a folder next to this skill's folder) and follow it: the brief covers
+the target options and the migration path, and the user doesn't pick.
+
 Write to `docs/architecture/<system-slug>/` (ask if unclear) in one turn, or
 give the same content in chat if the user wants no files:
 
@@ -116,6 +121,8 @@ give the same content in chat if the user wants no files:
 | `migration.md` | The phases (what moves, coexistence, data method, cut-over, rollback, point of no return, exit criteria), the downtime per phase vs what was accepted |
 | `options.md`, `adr/` | The target architecture's options, mapping with portability, and ADRs, as in `design` |
 | `diagrams.md` | Current state, each intermediate state, and the target (container views), plus the data migration flow |
+| `decision-log.md` | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") |
+| `decision-brief.md` | Only when someone else decides, from `decision-brief` |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
 (the `diagram` skill file, "Check before finishing") and fix
@@ -134,3 +141,7 @@ that runs in production. Then check: every workload has a strategy and a "becaus
 data store has a migration method and its downtime; every phase has a rollback
 approach, a point of no return and exit criteria; the team-fit verdict covers
 the intermediate states.
+
+**Pages** (when files were written): Read the `pages` skill file and follow
+it. Rebuild the Platform decisions page if it exists; when someone else
+decides, offer to create it if it doesn't.

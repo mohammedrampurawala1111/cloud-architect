@@ -65,6 +65,9 @@ review.
 
 The plugin is guidance and reference data only.
 
+The two living pages need a tool that can create a page and update it later,
+such as Claude's artifacts; without one, everything else works as Markdown.
+
 ## What you can ask for
 
 Ask in plain language, or name the skill you want, for example the
@@ -99,6 +102,13 @@ needs and writes the design. Some things you can ask for:
   a verdict (yes, yes with conditions, no, not decided yet, or your call) and
   the decision record, guardrail or file that backs it. When you settle
   something, it offers to record it.
+- **The platform page.** Ask for the platform decisions page. Leads and the
+  CTO get one page for every system: what needs a decision, triggers met,
+  every decision with its fitness criteria, and the decision log as a
+  timeline. It is updated in place whenever a decision changes.
+- **Your own work page.** Ask for your architecture work page: one private
+  page with your questions and answers, the proposals waiting on others, and
+  the decisions you recorded. Each new question adds to it.
 - **Why did we do that?** Ask why the team chose something, months later. The
   answer comes from the decision log: when it changed, the question that
   started it, and the reason.
@@ -165,6 +175,11 @@ needs and writes the design. Some things you can ask for:
 - **Answers from what is decided.** Developers ask whether a change fits; the
   answer cites the decision record, its fitness criteria, the org guardrail or
   the code, and flags code that already contradicts a record.
+- **Two living pages, not one per decision.** A Platform decisions page for
+  leads and the CTO, and a private Architecture work page per developer, both
+  rebuilt from the repository and updated in place. A developer's proposal
+  shows up in the lead's Needs a decision list, and moves to Decided on the
+  developer's page once the lead signs off.
 - **Decision log.** One file per system, newest first, with an entry each time
   a decision changes: what changed, the question that started it, word for
   word, why, which records it touched and who decided. Entries are never
@@ -183,6 +198,7 @@ when the request calls for them.
 | Skill | Purpose |
 |---|---|
 | design | The full workflow for a new system |
+| pages | Keeps the Platform decisions page and each developer's Architecture work page up to date |
 | ask | Answers questions about an existing system from its decision records, guardrails and code |
 | extend | A feature that fits an existing codebase |
 | migrate | Migration architecture: phases, data, cut-over, rollback |
