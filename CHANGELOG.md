@@ -23,8 +23,20 @@ All notable changes to the `cloud-architect` plugin. Versions follow
 - **Changing a decision.** A changed decision gets a new record that
   supersedes the old one, with a What changed section; the old record's
   status changes only when the new one is accepted.
+- **pages skill: two living pages.** One Platform decisions page for leads
+  and the CTO (needs a decision, revisit triggers met and drift, every
+  decision with fitness criteria, the decision log as a timeline, a summary
+  per system) and one private Architecture work page per developer (waiting
+  on others, their questions, decisions they recorded, drift they found). Each
+  is found by its title and updated in place, never duplicated, and rebuilt
+  from the repository; ask, adr, decision-brief, design and migrate keep them
+  current. Needs a tool that can create and update pages.
+- **design and migrate start the decision log** with a first entry for the
+  records they write.
 
 ### Fixed
+- **migrate writes a decision brief when someone else decides**, as design
+  already did; the README promised it for any plan a CTO decides on.
 - **Org profile fields.** The interview skill pointed to an org profile format
   in the README that was removed in 1.2.7; it now points to the guardrails
   reference.

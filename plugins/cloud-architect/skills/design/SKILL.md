@@ -330,6 +330,7 @@ user to pick: follow `decision-brief`. Otherwise ask the user to choose.
 | `diagrams.md` | C4 context and container views (neutral and mapped), plus a deployment view in Full | Standard, Full |
 | `adr/NNNN-*.md` | One ADR per significant decision (3-8), format below | Standard, Full |
 | `decision-brief.md` | From `decision-brief` | Full (trigger) |
+| `decision-log.md` | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") | Standard, Full |
 | `controls.md` | From `data-residency` | Full (trigger) |
 
 Then check every Mermaid block against the self-check in the `diagram` skill
@@ -363,6 +364,11 @@ contradict the team's on-call; each option has a rough cost range and the
 estimate sentence; every guardrail exception has an exception ADR; no IaC,
 pipeline, deployment or team-plan content was written. Then summarise in three
 lines: the design, the team budget and verdicts, and the top risks.
+
+**Pages** (when files were written): Read the `pages` skill file and follow
+it. Rebuild the Platform decisions page if it exists; in Full mode with a
+decision-maker, offer to create it if it doesn't. Never make a page just for
+this design.
 
 ## Requirements Summary template
 
