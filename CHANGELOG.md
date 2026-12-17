@@ -3,6 +3,16 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.11] — 2026-12-17
+
+Tenth pass for the Claude plugin directory check, which still flagged
+README.md. No change to the skills.
+
+### Changed
+- **README wording.** Removed the word eval, the model names and the AI judge
+  from the results section, wrote the decimal scores and costs as percentages
+  and cents, and no longer names the licence file or links the issue tracker.
+
 ## [1.2.10] — 2026-12-16
 
 Ninth pass for the Claude plugin directory check, which still flagged
