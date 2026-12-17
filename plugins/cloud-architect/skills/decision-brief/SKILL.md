@@ -106,3 +106,6 @@ hire a platform engineer by Q3"):
 5. If the CTO set conditions that are checkable (e.g. "only if data stays in
    eu-central-1"), add them as fitness criteria to the relevant ADRs.
 6. If the answer was "not yet", list what is needed and keep everything Proposed.
+7. Add a decision log entry (`adr` skill, "Decision log") of the kind Status
+   change, quoting how the user reported the decision, with the decider and
+   any conditions.

@@ -97,7 +97,11 @@ needs and writes the design. Some things you can ask for:
 - **A question about the architecture you have.** Ask whether you can add a
   cache, why the team chose a queue, or which decision covers billing. You get
   a verdict (yes, yes with conditions, no, not decided yet, or your call) and
-  the decision record, guardrail or file that backs it. Nothing is written.
+  the decision record, guardrail or file that backs it. When you settle
+  something, it offers to record it.
+- **Why did we do that?** Ask why the team chose something, months later. The
+  answer comes from the decision log: when it changed, the question that
+  started it, and the reason.
 
 **What happens after you ask**
 
@@ -161,6 +165,11 @@ needs and writes the design. Some things you can ask for:
 - **Answers from what is decided.** Developers ask whether a change fits; the
   answer cites the decision record, its fitness criteria, the org guardrail or
   the code, and flags code that already contradicts a record.
+- **Decision log.** One file per system, newest first, with an entry each time
+  a decision changes: what changed, the question that started it, word for
+  word, why, which records it touched and who decided. Entries are never
+  edited, and changed decisions get a new record that supersedes the old one,
+  so the history stays intact.
 - **Decision records.** Records for the hard-to-reverse decisions, each with a
   reason and fitness criteria, proposed until the decision-maker signs off.
 
@@ -222,7 +231,9 @@ architecture folder it wrote, unedited, with a CTO making the final decision:
 - **Reads** your org profile if there is one, and file names and contents in
   your repository, with Claude Code's own file tools, to find the tools your
   team uses and how the existing code is built.
-- **Writes** Markdown documents only, in the architecture folder you agree to.
+- **Writes** Markdown documents only, in the architecture folder you agree to:
+  the design, decision records and the decision log. Answers to questions
+  write nothing unless you agree to record a decision.
 - **Never** calls cloud services, sends telemetry, makes network calls or
   writes code, infrastructure code or pipeline files.
 

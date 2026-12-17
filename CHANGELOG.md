@@ -14,6 +14,15 @@ All notable changes to the `cloud-architect` plugin. Versions follow
   it. It quotes fitness criteria, notices met revisit triggers, reports code
   that contradicts a record, and writes nothing unless asked to draft a
   Proposed decision record.
+- **Decision log.** Each system's architecture folder gets an append-only
+  log with one entry per change to what is decided: what changed, the
+  question that started it word for word, why, the records touched and who
+  decided. The adr, decision-brief and ask skills write to it; ask reads it
+  first for "why did we" questions. Small decisions that need no record can
+  be logged too.
+- **Changing a decision.** A changed decision gets a new record that
+  supersedes the old one, with a What changed section; the old record's
+  status changes only when the new one is accepted.
 
 ### Fixed
 - **Org profile fields.** The interview skill pointed to an org profile format

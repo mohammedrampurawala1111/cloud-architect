@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Answer a developer's question about an existing system's architecture from its recorded decisions, org guardrails and code - whether a change is allowed, why something was chosen, which decision covers a part of the system, or how the system fits together - with a verdict and the decision record, guardrail or file that backs it. Use when the user asks "can we add or use X", "why did we choose Y", "is Z allowed", "what does our architecture say about", or how an existing system is built. For designing a new feature use extend; for a new system use design.
+description: Answer a developer's question about an existing system's architecture from its recorded decisions, org guardrails and code - whether a change is allowed, why something was chosen, which decision covers a part of the system, or how the system fits together - with a verdict and the decision record, guardrail or file that backs it, and records what gets decided in the decision log. Use when the user asks "can we add or use X", "why did we choose Y", "is Z allowed", "what does our architecture say about", "why did we do X", or how an existing system is built. For designing a new feature use extend; for a new system use design.
 argument-hint: "[your question about the architecture]"
 ---
 
@@ -13,10 +13,10 @@ the decision record, guardrail or file that settles it, so the developer can
 check it and move on.
 
 **Scope: read-only, answers in the conversation.** Read with Read, Glob and Grep
-only. Never edit code, decision records or any other file, and never run
-anything. If the answer is that a new decision is needed, offer to draft it as
-a Proposed decision record with the `adr` skill; write it only if the user says
-yes. Never mark a decision Accepted or Superseded yourself.
+only. Never edit code or run anything. The only files you may write are
+decision records and the decision log, through the `adr` skill, and only
+after the user says yes (see section 6). Never mark a decision Accepted or
+Superseded yourself.
 
 **No repository or project folder (e.g. Claude chat, Cowork).** Answer from the
 decision records, design documents or org rules the user pasted or attached.
@@ -40,14 +40,16 @@ Look in one turn, with Glob calls in parallel:
 - **Decision records written any other way:** folders named adr, adrs,
   decisions or architecture decisions anywhere in the repository, and
   Markdown files whose names start with a four-digit number.
+- **The decision log:** a decision-log.md file next to the decision records.
+  It says what changed, when, and the question that started each change.
 - **The org profile:** the org.yaml file in the repository's .cloud-architect
   folder. Its fields are listed in `guardrails.md`, in the `design` skill's
   references folder (the plugin's other skills are folders next to this
   skill's own folder).
 
 Then read in **one batch of parallel Read calls**: every decision record index
-(an adr folder's README), the decision records whose titles touch the
-question, the overview, and the org profile. Read a long decision record list
+(an adr folder's README), the decision log, the decision records whose titles
+touch the question, the overview, and the org profile. Read a long decision record list
 by its index first, then only the records that matter. Stop at about 15 files.
 
 ## 3. Check the code, briefly
@@ -116,3 +118,23 @@ Rules:
   reverse.
 - Don't redesign the system. One alternative at most, and only one that fits
   what is already decided.
+- For a "why did we" question, answer from the decision log first: the date,
+  the question that started the change, and the reason, then the record.
+
+## 6. Record what was decided
+When the conversation settles something, offer to record it in one line, then
+write it with the `adr` skill (its "Changing a decision" and "Decision log"
+sections) only if the user says yes:
+- **The user decides to proceed with a change the answer allowed, and it is
+  hard to reverse:** a new Proposed record and a log entry.
+- **A change that conflicts with a record:** a Proposed record that supersedes
+  it, and a log entry. The old record changes only when the new one is
+  Accepted.
+- **A small decision ("your call") the user settles:** a log entry only, of
+  the kind Small decision (no record), so the team can find out later why it
+  was done.
+- **Drift you reported:** a log entry of the kind Drift with what the user
+  decided to do about it.
+
+Quote the user's original question in the entry. If nothing was decided, don't
+offer to log anything.
