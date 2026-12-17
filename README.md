@@ -33,23 +33,23 @@ makes a design survivable for a small team and buildable by someone else:
   foreign-jurisdiction flags and control requirements for the laws in scope.
 
 Measured against plain Claude on 20 scenarios, 3 runs each, with the same
-prompts, Sonnet as the model and a blind Opus judge. The eval results in the
-project repository have the method and caveats.
+prompts and the same model. The project repository has the full method and
+caveats.
 
 | | With cloud-architect | Plain Claude |
 |---|---|---|
-| Senior SRE rubric (Opus judge) | **56 of 57 (98%)** | 20 of 57 (35%) |
-| Principal DevOps rubric (Opus judge) | **47 of 57 (82%)** | 8 of 57 (14%) |
+| Senior SRE rubric | **56 of 57 (98%)** | 20 of 57 (35%) |
+| Principal DevOps rubric | **47 of 57 (82%)** | 8 of 57 (14%) |
 | Team fit respected | **57 of 57** | 51 of 57 |
 | Holds Kubernetes pushback when the CTO asks for EKS | **3 of 3** | 0 of 3 |
 | Every decision has a reason | **55 of 57** | 39 of 57 |
 | Residency data-flow map, regulated cases | **12 of 12** | 3 of 12 |
-| Legacy migration | **0.95** | 0.79 |
-| Feature in an existing repository | **1.00** | 0.58 |
-| Mean score | **0.97** | 0.65 |
-| Cost per design, Sonnet, chat answer | USD 0.27 | USD 0.16 |
+| Legacy migration | **95%** | 79% |
+| Feature in an existing repository | **100%** | 58% |
+| Mean score | **97%** | 65% |
+| Cost per design, chat answer | 27 US cents | 16 US cents |
 
-Scored by an LLM judge (Opus) with rubrics written by the author; not a human
+Scored automatically against rubrics written by the author; not a human
 review.
 
 ## Where it works
@@ -208,7 +208,7 @@ architecture folder it wrote, unedited, with a CTO making the final decision:
 | You can't find the files | They are in the architecture folder it named in your repository. Ask it not to write files to get the answer in chat instead |
 | A diagram doesn't render | Ask it to fix that diagram; Mermaid renderers differ |
 | The answer is too long for a quick question | Start with the word quick for one recommendation and one alternative |
-| Something else | Open an issue in the project's issue tracker, linked from the plugin's listing |
+| Something else | Report it to the author through the plugin's listing |
 
 ## What it reads and writes
 
@@ -219,7 +219,7 @@ architecture folder it wrote, unedited, with a CTO making the final decision:
 - **Never** calls cloud services, sends telemetry, makes network calls or
   writes code, infrastructure code or pipeline files.
 
-The privacy policy and the issue tracker are linked from the plugin's listing.
+The privacy policy is on the plugin's listing.
 
 ## Limitations
 
@@ -240,4 +240,4 @@ The privacy policy and the issue tracker are linked from the plugin's listing.
 
 ## Licence
 
-MIT. The licence text is in the LICENSE file.
+MIT licence.
