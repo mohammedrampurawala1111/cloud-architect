@@ -12,7 +12,7 @@ gets the same budget.
 
 ## 1. Score the team and the options
 
-Read `references/scoring.md` and apply it exactly: collect the six team facts
+Read the scoring reference and apply it exactly: collect the six team facts
 with their sources (repository evidence or self-reported), compute the budget,
 give every component of **all** options a class and weight, and work out each
 option's complexity and verdict. Output the block in the exact format shown
@@ -57,7 +57,7 @@ more than 8 distinct runtime components.
 ## 3. Verdicts
 
 Recommend a Within option whenever one meets the requirements; At limit only
-when none does (see "Recommending" in `references/scoring.md`).
+when none does (see "Recommending" in the scoring reference).
 
 - **Within** (level ≤ budget): fine.
 - **At limit** (level = budget + 1): allowed only with a named mitigation —
@@ -90,15 +90,15 @@ decisions about how to build it):
 The block from the scoring rules, then one line per *At limit* option naming its
 mitigation, then the tool preferences from step 4:
 
-```markdown
-**Operational complexity budget: 2 / 5**
-Reasoning: start 1; operators = 2 (+1); on_call = false (0); containers = 2 (solid), IaC = 1 (some) via terraform (0); kubernetes = 0 (none), platform_team = false (0); preference = managed (-0.5) → 1.5 → 2.
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
 
-| Option | Complexity | Verdict |
-|---|---|---|
-| A. Serverless | 1 | Within |
-| B. Managed containers | 2 | Within |
-| C. Kubernetes + GitOps | 3 | At limit |
-
-C needs Kubernetes training for both operators and an on-call rotation first.
-```
+> **Operational complexity budget: 2 / 5**
+> Reasoning: start 1; operators = 2 (+1); on_call = false (0); containers = 2 (solid), IaC = 1 (some) via terraform (0); kubernetes = 0 (none), platform_team = false (0); preference = managed (-0.5) → 1.5 → 2.
+>
+> | Option | Complexity | Verdict |
+> |---|---|---|
+> | A. Serverless | 1 | Within |
+> | B. Managed containers | 2 | Within |
+> | C. Kubernetes + GitOps | 3 | At limit |
+>
+> C needs Kubernetes training for both operators and an on-call rotation first.

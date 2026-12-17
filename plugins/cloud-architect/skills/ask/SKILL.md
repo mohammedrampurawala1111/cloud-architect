@@ -18,7 +18,7 @@ decision records and the decision log, through the `adr` skill, and only
 after the user says yes (see section 6). Never mark a decision Accepted or
 Superseded yourself.
 
-**No repository or project folder (e.g. Claude chat, Cowork).** Answer from the
+**No repository or project folder (for example Claude chat, Cowork).** Answer from the
 decision records, design documents or org rules the user pasted or attached.
 If there are none, ask the user to paste the decision records that cover the
 question, or answer from general practice and say plainly that nothing
@@ -40,10 +40,10 @@ Look in one turn, with Glob calls in parallel:
 - **Decision records written any other way:** folders named adr, adrs,
   decisions or architecture decisions anywhere in the repository, and
   Markdown files whose names start with a four-digit number.
-- **The decision log:** a decision-log.md file next to the decision records.
+- **The decision log:** a Markdown file named decision-log next to the decision records.
   It says what changed, when, and the question that started each change.
-- **The org profile:** the org.yaml file in the repository's .cloud-architect
-  folder. Its fields are listed in `guardrails.md`, in the `design` skill's
+- **The org profile:** the org YAML file in the repository's cloud-architect
+  settings folder. Its fields are listed in the guardrails reference, in the `design` skill's
   references folder (the plugin's other skills are folders next to this
   skill's own folder).
 
@@ -63,7 +63,7 @@ the `extend` skill is the right tool.
 Weigh the sources in this order, and say which one decided it:
 1. **Accepted decision records.** Binding. A Superseded record is replaced by
    the record that superseded it; follow that one.
-2. **Org guardrails.** Apply the rules in `guardrails.md` to the component the
+2. **Org guardrails.** Apply the rules in the guardrails reference to the component the
    question is about: cloud, region, forbidden class, approved list.
 3. **Proposed decision records.** The intended design, not yet decided. Say
    that the decision-maker hasn't signed off.
@@ -94,20 +94,15 @@ Use exactly one verdict:
 ## 5. Answer
 Keep it to about 15 lines unless the user asks for more:
 
-```markdown
-**Verdict: No.** A second database for reports conflicts with ADR 0003.
-
-**Why**
-- ADR 0003 (Proposed): one PostgreSQL database with row-level security; its
-  fitness criterion is "all tenant data in one database".
-- The nightly reports already run from it (ADR 0004).
-
-**What fits instead**
-- A read replica of the same database, if report load becomes a problem.
-
-**To proceed anyway:** a new decision record superseding ADR 0003. Want me
-to draft it as Proposed?
-```
+Write it in this shape, as plain Markdown with no quote marks:
+- First line, in bold: the verdict and the one decision or guardrail behind
+  it, for example **Verdict: No.** A second database for reports conflicts
+  with ADR 0003.
+- **Why**: two to four bullets citing records by number, title and status,
+  quoting fitness criteria word for word, and naming files with line numbers.
+- **What fits instead**: at most one alternative that fits what is decided.
+- **To proceed anyway**: what record would be needed, and an offer to draft
+  it as Proposed.
 
 Rules:
 - Cite records by number and title, with their status. Cite code as file and

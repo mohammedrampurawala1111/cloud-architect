@@ -1,6 +1,6 @@
 # Component classes and complexity weights
 
-Use these `class` names when scoring options with `scoring.md`. If nothing
+Use these `class` names when scoring options with the scoring reference. If nothing
 fits, give an explicit weight (1-5) and say why in the design.
 
 | Weight | Class | Typical products |
@@ -49,4 +49,4 @@ fits, give an explicit weight (1-5) and say why in the design.
 | 5 | `on_prem_cloud_federation` | On-prem + cloud federation |
 
 Weights 1-5 follow the table in the `team-fit` skill. Classes beyond those examples
-(e.g. `vm`, `waf`, `gitops`) were placed at the weight of their closest example.
+(for example `vm`, `waf`, `gitops`) were placed at the weight of their closest example.

@@ -23,7 +23,7 @@ decide. So:
 - Cost is a **rough monthly range per option and its main drivers**, enough to
   compare options. Detailed cost analysis is the user's.
 
-**No repository or project folder (e.g. Claude chat, Cowork).** If there is
+**No repository or project folder (for example Claude chat, Cowork).** If there is
 no repository or writable project folder available (for example in Claude chat
 or Cowork without a folder), do not try to write files: deliver every document
 in the conversation as Markdown sections with the same headings, and say once
@@ -36,7 +36,7 @@ self-reported.
    products only in the mapping.
 2. **Design for the team.** The team-fit budget decides; an option that exceeds
    it is rejected or flagged, however elegant.
-3. **Every decision has a "because"**, citing the requirement or team fact, e.g.
+3. **Every decision has a "because"**, citing the requirement or team fact, for example
    "Managed containers rather than Kubernetes, because the team of 4 has no
    Kubernetes experience and no on-call rotation."
 4. **Every decision is checkable.** Each ADR ends with fitness criteria: concrete
@@ -48,7 +48,7 @@ self-reported.
    guardrails is an explicit exception with its own ADR.
 
 The other skills of this plugin are folders next to this skill's own folder. "The
-`extend` skill file" means `SKILL.md` in the `extend` folder; a file "in the
+`extend` skill file" means the skill file in the `extend` folder; a file "in the
 `interview` skill's references folder" is in that folder's `references`
 subfolder.
 
@@ -82,8 +82,8 @@ Triggers (each adds its skill, in any mode except Quick):
 **Load what you need in one turn, with parallel Read calls** (not the Skill
 tool, which loads one at a time): right after deciding the mode, Read every
 triggered file together, plus any reference file you need:
-- the `data-residency` skill file (and its
-  `references/regulations.md` in the same turn)
+- the `data-residency` skill file (and its regulations reference in the same
+  turn)
 - the `decision-brief` skill file
 
 Follow them as if loaded; skill names inside them point to the same sibling
@@ -102,7 +102,7 @@ Quick mode, assume and list the assumptions. Produce the Requirements Summary
 
 ### 2. Options
 - **Quick:** one recommended option plus at most one alternative.
-- **Standard / Full:** 2-3 genuinely different options in neutral blocks, e.g.
+- **Standard / Full:** 2-3 genuinely different options in neutral blocks, for example
   A. lowest ops (serverless / fully managed), B. balanced (managed containers +
   managed data), C. most control (Kubernetes or self-hosted, only if the budget
   allows or portability is a hard requirement).
@@ -112,8 +112,8 @@ For each: a short description, components with why each is needed, trade-offs
 **rough monthly cost range** with its 2-3 main drivers, and in Standard/Full a
 small neutral Mermaid flowchart.
 
-**Rough cost:** an order-of-magnitude range per option (e.g. "€300-800/month")
-from the sizing assumptions, labelled as an estimate from memory. Name the drivers that move it most (e.g. always-on minimum capacity,
+**Rough cost:** an order-of-magnitude range per option (for example "€300-800/month")
+from the sizing assumptions, labelled as an estimate from memory. Name the drivers that move it most (for example always-on minimum capacity,
 egress, NAT gateway / Cloud NAT, log ingestion, cross-zone traffic, Kubernetes
 control-plane fees, idle GPUs). When data stores or compute sit in private
 networks, include the NAT gateway or private-endpoint cost in the range and
@@ -124,7 +124,7 @@ pricing calculator."
 ### 3. Mapping
 If no provider is named, recommend one from existing accounts or credits, team
 skills, residency, required services and cost shape, with the reasoning. Map
-each component to a product (`capability-map/references/provider-map.md` when
+each component to a product (the provider-map reference in the `capability-map` skill when
 you're unsure; read only the section you need) in a table with a
 **Portability** column: exactly one of **Portable**, **Adaptable** or
 **Locked**, plus what it would take to move. Mark products or regions you're
@@ -248,17 +248,17 @@ platform first).
 
 **Output block** (always, filled in):
 
-```markdown
-**Operational complexity budget: 2 / 5**
-Reasoning: operators = 2 (yes); on_call = false (no); containers = 2 (solid), IaC = 1 (some) (no); kubernetes = 0 (none), platform_team = false (no); preference = managed → row yes-no-no-no, managed → 2.
-Evidence: 1 of 5 factors backed (containers ← 6 Dockerfiles in services/), the rest self-reported.
-Assumptions: platform_team not given; assumed false.
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
 
-| Option | Complexity | Basis | Verdict |
-|---|---|---|---|
-| A. Serverless | 1 | highest: managed_database (1), 5 building blocks | Within |
-| B. Managed containers | 2 | highest: managed_containers (2), 6 building blocks | Within |
-```
+> **Operational complexity budget: 2 / 5**
+> Reasoning: operators = 2 (yes); on_call = false (no); containers = 2 (solid), IaC = 1 (some) (no); kubernetes = 0 (none), platform_team = false (no); preference = managed → row yes-no-no-no, managed → 2.
+> Evidence: 1 of 5 factors backed (containers ← 6 Dockerfiles in the services folder), the rest self-reported.
+> Assumptions: platform_team not given; assumed false.
+>
+> | Option | Complexity | Basis | Verdict |
+> |---|---|---|---|
+> | A. Serverless | 1 | highest: managed_database (1), 5 building blocks | Within |
+> | B. Managed containers | 2 | highest: managed_containers (2), 6 building blocks | Within |
 
 Use "Evidence: none; all 5 factors are self-reported." when nothing is backed,
 and drop the Assumptions line when nothing was assumed. When most facts are
@@ -267,10 +267,10 @@ that would change it. **One verdict, one word:** everywhere else (summary,
 recommendation, ADRs, brief) use the table's exact verdict word for each option.
 
 **Guardrails:** with an org profile or stated platform rules, Read
-`references/guardrails.md` in the first Read turn and apply it to every
+the guardrails reference in the first Read turn and apply it to every
 component of every option.
 
-If the residency check reclassifies a component (e.g. no managed service at a
+If the residency check reclassifies a component (for example no managed service at a
 local provider), add that variant as another option in the same table.
 
 ### 5. Quality attributes (part of the architecture)
@@ -288,7 +288,7 @@ For the recommended option, state in the README:
   and the load at which the design needs revisiting.
 - **Consistency with the team:** don't set a target the team can't back. With
   no on-call, either set the target to what business-hours response supports
-  (e.g. 99.5%) or state that the higher target assumes on-call, as a
+  (for example 99.5%) or state that the higher target assumes on-call, as a
   precondition in the recommendation. Never leave the two contradicting.
 
 These are properties the design must have, not an operating plan.
@@ -321,31 +321,33 @@ End with a **recommendation and why**. If someone else decides, don't ask the
 user to pick: follow `decision-brief`. Otherwise ask the user to choose.
 
 **Files** (the default when working in a repo; ask where if unclear, default
-`docs/architecture/<system-slug>/`). Write them all in one turn:
+the system's architecture folder (by default a folder named after the system, inside an architecture folder under docs)). Write them all in one turn:
 
 | File | Contents | Mode |
 |---|---|---|
-| `README.md` | Requirements summary, recommendation, rationale, quality attributes, rough cost per option, risks, "starting design for human review, not a production sign-off" | all |
-| `options.md` | Options, trade-offs, rough cost and drivers, mapping with portability | Standard, Full |
-| `diagrams.md` | C4 context and container views (neutral and mapped), plus a deployment view in Full | Standard, Full |
-| `adr/NNNN-*.md` | One ADR per significant decision (3-8), format below | Standard, Full |
-| `decision-brief.md` | From `decision-brief` | Full (trigger) |
-| `decision-log.md` | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") | Standard, Full |
-| `controls.md` | From `data-residency` | Full (trigger) |
+| the README | Requirements summary, recommendation, rationale, quality attributes, rough cost per option, risks, "starting design for human review, not a production sign-off" | all |
+| the options document | Options, trade-offs, rough cost and drivers, mapping with portability | Standard, Full |
+| the diagrams document | C4 context and container views (neutral and mapped), plus a deployment view in Full | Standard, Full |
+| `adr` folder records | One ADR per significant decision (3-8), format below | Standard, Full |
+| the decision brief | From `decision-brief` | Full (trigger) |
+| the decision log (a Markdown file named decision-log) | The first entry: kind New record, the records written, the user's request quoted word for word (format in the `adr` skill, "Decision log") | Standard, Full |
+| the controls document | From `data-residency` | Full (trigger) |
+
+Every document is a Markdown file named after it in lowercase with hyphens: README (capitals), options, diagrams, migration, decision-brief, decision-log and controls. Other skills and the pages look for these names.
 
 Then check every Mermaid block against the self-check in the `diagram` skill
 (the `diagram` skill file, "Check before finishing") and fix
-anything that fails. In Quick mode write only `README.md`, and only if the
+anything that fails. In Quick mode write only the README, and only if the
 user wants files.
 
-**ADRs** (`adr/NNNN-kebab-title.md`, numbered from `0001`, continuing an
-existing `adr/` folder's numbering and format if there is one, plus an
-`adr/README.md` index): Status (**Proposed** until the decision-maker decides),
+**ADRs** (`adr` folder files named with a four-digit number and a short title, numbered from `0001`, continuing an
+existing `adr` folder's numbering and format if there is one, plus an
+the ADR index (the README in the `adr` folder) index): Status (**Proposed** until the decision-maker decides),
 Date, Deciders, Context, Decision drivers (requirement, team-fit budget,
 cost / portability as relevant), Options considered, Decision ("We chose X
 because …"), Consequences (with the portability rating), **Fitness criteria**
 (1-3 conditions with numbers, names or places that show the built system
-follows the decision, e.g. "All data stores are managed PostgreSQL 16 in
+follows the decision, for example "All data stores are managed PostgreSQL 16 in
 eu-central-1 with point-in-time recovery"; never "scalable" or "secure"), and
 Revisit when (concrete triggers). For more, see the `adr` skill.
 
@@ -372,17 +374,17 @@ this design.
 
 ## Requirements Summary template
 
-```markdown
-## Requirements summary — <system name>
-**What it does:** …
-**Users & traffic:** … (peak RPS / concurrent users / growth)
-**Data:** types, volume, retention, consistency needs
-**Latency / availability:** target p95, uptime target, RPO/RTO
-**Integrations:** …
-**Constraints:** budget, regions and residency, likely regulations (inferred), existing cloud/tools, deadlines
-**Team:** size, skills, on-call, preference for managed vs self-run
-**Assumptions I made:** …
-```
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
+
+> ## Requirements summary — <system name>
+> **What it does:** …
+> **Users & traffic:** … (peak RPS / concurrent users / growth)
+> **Data:** types, volume, retention, consistency needs
+> **Latency / availability:** target p95, uptime target, RPO/RTO
+> **Integrations:** …
+> **Constraints:** budget, regions and residency, likely regulations (inferred), existing cloud/tools, deadlines
+> **Team:** size, skills, on-call, preference for managed vs self-run
+> **Assumptions I made:** …
 
 ## Design rules
 - No Kubernetes, service mesh, multi-region active-active, microservices or
@@ -392,6 +394,6 @@ this design.
   concrete reason to split.
 - Always cover identity, secrets (a managed secret store and how credentials
   rotate), observability, backups, CI/CD and environment separation (at least
-  separate production from non-production, e.g. accounts or projects).
-- No single point of failure that contradicts the availability target, e.g. one
+  separate production from non-production, for example accounts or projects).
+- No single point of failure that contradicts the availability target, for example one
   NAT gateway or one zone on a 99.9% path.

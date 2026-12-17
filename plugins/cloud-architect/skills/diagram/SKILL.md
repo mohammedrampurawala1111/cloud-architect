@@ -9,7 +9,7 @@ Mermaid renders in GitHub, GitLab, most wikis and Claude, and diffs cleanly in
 git — so it is the default. Produce **text diagrams only**; never reproduce
 vendor icon artwork.
 
-**No repository or project folder (e.g. Claude chat, Cowork).** If there is
+**No repository or project folder (for example Claude chat, Cowork).** If there is
 no repository or writable project folder available (for example in Claude chat
 or Cowork without a folder), do not try to write files: deliver every document
 in the conversation as Markdown sections with the same headings, and say once
@@ -17,19 +17,19 @@ that files weren't written. Skip repo scanning and say the team profile is
 self-reported.
 
 ## Views to produce
-Write them all to `diagrams.md`, each under its own heading with a one-line
+Write them all to the diagrams document, each under its own heading with a one-line
 caption explaining what to look at.
 
 1. **System context (C4 L1)** — the system as one box, its users and external
    systems. Use `flowchart LR`.
 2. **Containers (C4 L2), neutral** — runtime components named by capability
-   (e.g. "API service — managed containers", "Primary DB — PostgreSQL").
+   (for example "API service — managed containers", "Primary DB — PostgreSQL").
 3. **Containers (C4 L2), mapped** — same layout, labelled with the chosen
    provider's products: `API service<br/>(Cloud Run)`.
 4. **Deployment view** — network boundaries: public edge, private network,
    data tier, regions/zones, environments if relevant. Use `subgraph`s.
 5. **Key flow** — one `sequenceDiagram` for the most important request path
-   (e.g. checkout, upload-and-process), including async hops.
+   (for example checkout, upload-and-process), including async hops.
 
 ## Conventions
 - `flowchart LR` for context/containers, `flowchart TB` for deployment.
@@ -69,33 +69,33 @@ render them, say they weren't machine-checked.
 
 ## Example (neutral container view)
 
-```mermaid
-flowchart LR
-  user([Customer<br/>web & mobile])
-  subgraph edge[Edge]
-    cdn[CDN + WAF]
-    gw[API gateway]
-  end
-  subgraph app[Private network]
-    web[Web frontend<br/>static site]
-    api[API service<br/>managed containers]
-    worker[Worker<br/>managed containers]
-  end
-  subgraph data[Data tier]
-    db[(Primary DB<br/>PostgreSQL)]
-    cache[(Cache<br/>Redis-compatible)]
-    blob[(Object storage)]
-    q[[Job queue]]
-  end
-  pay{{Payment provider}}
-  user -->|HTTPS| cdn --> web
-  user -->|HTTPS JSON| gw --> api
-  api --> db
-  api --> cache
-  api -.->|enqueue job| q -.-> worker
-  worker --> blob
-  api -->|HTTPS| pay
-```
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
+
+> flowchart LR
+>   user([Customer<br/>web & mobile])
+>   subgraph edge[Edge]
+>     cdn[CDN + WAF]
+>     gw[API gateway]
+>   end
+>   subgraph app[Private network]
+>     web[Web frontend<br/>static site]
+>     api[API service<br/>managed containers]
+>     worker[Worker<br/>managed containers]
+>   end
+>   subgraph data[Data tier]
+>     db[(Primary DB<br/>PostgreSQL)]
+>     cache[(Cache<br/>Redis-compatible)]
+>     blob[(Object storage)]
+>     q[[Job queue]]
+>   end
+>   pay{{Payment provider}}
+>   user -->|HTTPS| cdn --> web
+>   user -->|HTTPS JSON| gw --> api
+>   api --> db
+>   api --> cache
+>   api -.->|enqueue job| q -.-> worker
+>   worker --> blob
+>   api -->|HTTPS| pay
 
 ## Optional formats
 If the user asks for something else, offer:

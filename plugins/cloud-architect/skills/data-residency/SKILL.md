@@ -11,16 +11,16 @@ the options (Phase 3), the provider mapping (Phase 4) and the deliverables
 (Phase 5). It works for any jurisdiction; nothing defaults to the EU.
 
 > **This is not legal advice.** It is an engineering assessment to support your
-> DPO, legal counsel and auditors. Include that exact sentence in `controls.md`
+> DPO, legal counsel and auditors. Include that exact sentence in the controls document
 > and in any chat answer that uses this skill.
 
 The output is **control requirements**: what the architecture must provide so
 the organisation can comply. It is not evidence of compliance and must not be
 filed as such. Evidence (configurations, access reviews, test records, audit
 reports) comes from the built system and the organisation's compliance
-function. Say this in `controls.md`.
+function. Say this in the controls document.
 
-**No repository or project folder (e.g. Claude chat, Cowork).** If there is
+**No repository or project folder (for example Claude chat, Cowork).** If there is
 no repository or writable project folder available (for example in Claude chat
 or Cowork without a folder), do not try to write files: deliver every document
 in the conversation as Markdown sections with the same headings, and say once
@@ -30,10 +30,10 @@ self-reported.
 ## 1. Pin the scope
 From the interview (ask once if missing):
 - **Target jurisdictions:** where users are, and where data must be stored and
-  processed (countries or blocs, e.g. "India", "US + Canada", "EU/EEA").
+  processed (countries or blocs, for example "India", "US + Canada", "EU/EEA").
 - **Regulations and frameworks:** infer them from context (regions, sector,
   data types, customer type) using "Inferring what applies" in
-  `references/regulations.md`; present them as "Likely applicable (inferred)"
+  the regulations reference; present them as "Likely applicable (inferred)"
   with a one-line reason each, plus "Possibly applicable" for ones that depend on
   a fact you don't know. Never require the user to know the list.
 - **Residency level:**
@@ -48,7 +48,7 @@ Default to **R1** when the user only names a region or a privacy law, and record
 it as an assumption. If no residency rule applies, say so and skip this skill;
 don't restrict regions without a reason.
 
-Look up each named law or framework in `references/regulations.md` for its
+Look up each named law or framework in the regulations reference for its
 residency/transfer rules and architecture consequences. If something isn't
 there, say what you know with "(verify)"; never invent a requirement.
 
@@ -57,7 +57,7 @@ there, say what you know with "(verify)"; never invent a requirement.
   region name) in the mapped view and the cost table. Check that the provider
   actually has a region there; if not, say so and offer the nearest compliant
   option.
-- Multi-jurisdiction systems: decide per data category where it lives (e.g. EU
+- Multi-jurisdiction systems: decide per data category where it lives (for example EU
   users' data in an EU region, Indian payment data in India) and show the split.
 - Flag services that are global or run their control plane elsewhere even when
   data sits in-region: CDN edges, DNS, global load balancers, IAM/directory,
@@ -84,7 +84,7 @@ error tracking, APM, CDN, support desk, LLM API, CI runners):
 | Rating | Meaning |
 |---|---|
 | 🟢 **Local** | Provider headquartered in the target jurisdiction, in-region |
-| 🟡 **In-region, foreign parent** | In-region, but the provider's parent is subject to another country's law (e.g. US CLOUD Act). Note mitigations: sovereign offering, customer-managed keys, encryption before upload, contracts |
+| 🟡 **In-region, foreign parent** | In-region, but the provider's parent is subject to another country's law (for example US CLOUD Act). Note mitigations: sovereign offering, customer-managed keys, encryption before upload, contracts |
 | 🔴 **Leaves the jurisdiction** | Stored or processed outside: needs the transfer mechanism the law allows (adequacy, SCCs, consent, approval) or a replacement |
 
 At R3 every 🟡/🔴 must be replaced or explicitly accepted by the user. At R1/R2
@@ -95,11 +95,11 @@ customer's.
 ## 5. Regional and sovereign providers
 For the chosen option show the hyperscaler mapping in the target region (plus
 its sovereign offering at R2) and, where they exist, at least one provider
-headquartered in the jurisdiction. Use the `capability-map` skill's provider map (`provider-map.md` in the `references` subfolder of the `capability-map` folder, which sits next to this skill's folder)
+headquartered in the jurisdiction. Use the `capability-map` skill's provider map (the provider-map reference in the `references` subfolder of the `capability-map` folder, which sits next to this skill's folder)
 ("Regional and sovereign providers"). For jurisdictions it doesn't cover, name
 local providers only if you are sure they exist and offer the service; otherwise
 say "check local providers (verify)". **Never invent a service.** If a provider
-lacks a managed product, reclassify the component (e.g. `self_hosted_database`)
+lacks a managed product, reclassify the component (for example `self_hosted_database`)
 and include that variant as its own option in the team-fit table (see
 `design`, step 4): fewer managed services often push a local-only option over
 the team's budget. Record that trade-off in the recommendation and
@@ -107,7 +107,7 @@ an ADR.
 
 ## 6. Frameworks → control requirements
 For each framework in scope (ISO 27001, SOC 2, PCI DSS, HIPAA, NIS2, DORA,
-FedRAMP, …) add its architecture consequences from `references/regulations.md`
+FedRAMP, …) add its architecture consequences from the regulations reference
 as numbered control requirements the design must provide (logging, encryption,
 key management, segmentation, access reviews, backup and recovery, incident
 reporting, exit strategy):
@@ -119,10 +119,10 @@ reporting, exit strategy):
 Frameworks certify the organisation, not the diagram: say which controls the
 design enables and which remain process work. Each control requirement that the
 design itself must satisfy also appears as a fitness criterion in the ADR it
-belongs to (e.g. the residency ADR).
+belongs to (for example the residency ADR).
 
-## 7. Deliverable: `controls.md`
-In `docs/architecture/<system>/`:
+## 7. Deliverable: the controls document
+In the system's architecture folder (by default a folder named after the system, inside an architecture folder under docs):
 1. Jurisdictions, residency level and why; regions used per data category.
 2. Data-flow table and diagram.
 3. Jurisdiction table (component, provider, region, rating, mitigation).

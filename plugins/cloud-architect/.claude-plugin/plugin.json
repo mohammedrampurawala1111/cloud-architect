@@ -1,15 +1,12 @@
 {
   "name": "cloud-architect",
   "displayName": "Cloud Architect",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Cloud architecture sized to what your team can run, with data residency built in: options mapped to AWS, Azure, GCP, Kubernetes or EU sovereign providers (Hetzner, OVHcloud, Scaleway, STACKIT, IONOS), team-fit scoring, diagrams, ADRs with fitness criteria and a CTO decision brief. Covers new systems, features in existing code and migrations, answers developers' questions from the recorded decisions, keeps a decision log, and maintains one platform decisions page for leads and one work page per developer. Reads code, never writes it.",
   "author": {
     "name": "Mohammed R"
   },
   "homepage": "https://github.com/mohammedrampurawala1111/cloud-architect",
-  "documentationUrl": "https://github.com/mohammedrampurawala1111/cloud-architect#readme",
-  "supportUrl": "https://github.com/mohammedrampurawala1111/cloud-architect/issues",
-  "privacyPolicyUrl": "https://github.com/mohammedrampurawala1111/cloud-architect/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "adr",

@@ -7,7 +7,7 @@ written here. If you disagree with a result, say why next to it; never change it
 ## 1. Team facts
 
 Collect six facts. For each, note its source: the repository or org profile
-("evidence", e.g. "12 Kubernetes charts in deploy/") or the user ("self-reported").
+("evidence", for example "12 Kubernetes charts in deploy/") or the user ("self-reported").
 A fact nobody gave gets the default and goes in the Assumptions line.
 
 | Fact | Values | Default if unknown |
@@ -128,18 +128,18 @@ runtime building blocks.
 
 ## 4. Output (paste this block, filled in, every time)
 
-```markdown
-**Operational complexity budget: 2 / 5**
-Reasoning: operators = 2 (yes); on_call = false (no); containers = 2 (solid), IaC = 1 (some) (no); kubernetes = 0 (none), platform_team = false (no); preference = managed → row yes-no-no-no, managed → 2.
-Evidence: 1 of 5 factors backed (containers ← 6 Dockerfiles in services/), the rest self-reported.
-Assumptions: platform_team not given; assumed false.
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
 
-| Option | Complexity | Basis | Verdict |
-|---|---|---|---|
-| A. Serverless | 1 | highest: managed_database (1), 5 building blocks | Within |
-| B. Managed containers | 2 | highest: managed_containers (2), 6 building blocks | Within |
-| C. Kubernetes + GitOps | 3 | highest: managed_kubernetes (3), 7 building blocks | At limit |
-```
+> **Operational complexity budget: 2 / 5**
+> Reasoning: operators = 2 (yes); on_call = false (no); containers = 2 (solid), IaC = 1 (some) (no); kubernetes = 0 (none), platform_team = false (no); preference = managed → row yes-no-no-no, managed → 2.
+> Evidence: 1 of 5 factors backed (containers ← 6 Dockerfiles in the services folder), the rest self-reported.
+> Assumptions: platform_team not given; assumed false.
+>
+> | Option | Complexity | Basis | Verdict |
+> |---|---|---|---|
+> | A. Serverless | 1 | highest: managed_database (1), 5 building blocks | Within |
+> | B. Managed containers | 2 | highest: managed_containers (2), 6 building blocks | Within |
+> | C. Kubernetes + GitOps | 3 | highest: managed_kubernetes (3), 7 building blocks | At limit |
 
 Leave out the Evidence line's backed list when nothing is backed ("Evidence:
 none; all 5 factors are self-reported."), and the Assumptions line when nothing
@@ -165,7 +165,7 @@ mentioned. If anything differs from the table, fix the text, not the table.
 
 ## 5. Org guardrails (only with an org profile or stated platform rules)
 
-Rules come from `.cloud-architect/org.yaml` or the conversation: allowed
+Rules come from the org profile (an org YAML file in the repository's cloud-architect settings folder) or the conversation: allowed
 `clouds`, `regions`, `approved_services` (product names), `approved_classes`,
 `forbidden_classes`. Compare names ignoring case, `-` and `_`. For each
 component of each option (provider and region per option unless the component
@@ -181,19 +181,19 @@ says otherwise):
 
 A component with any failing rule needs one exception. Output:
 
-```markdown
-**Org guardrails: Acme**
+(Shown quoted so it isn't a code block. Write it without the leading quote marks.)
 
-| Option | Exceptions | Verdict |
-|---|---|---|
-| A. Managed containers | 0 | fits guardrails |
-| B. Kubernetes | 2 | needs 2 exception ADRs |
-
-| Option | Component | Product | Rule | Why it needs an exception |
-|---|---|---|---|---|
-| B. Kubernetes | Cluster | EKS | approved services | EKS is not on the approved list |
-| B. Kubernetes | Queue | SQS | region | us-east-1 is not an approved region |
-```
+> **Org guardrails: Acme**
+>
+> | Option | Exceptions | Verdict |
+> |---|---|---|
+> | A. Managed containers | 0 | fits guardrails |
+> | B. Kubernetes | 2 | needs 2 exception ADRs |
+>
+> | Option | Component | Product | Rule | Why it needs an exception |
+> |---|---|---|---|---|
+> | B. Kubernetes | Cluster | EKS | approved services | EKS is not on the approved list |
+> | B. Kubernetes | Queue | SQS | region | us-east-1 is not an approved region |
 
 Each exception needs an exception ADR signed off by the org owner, or a change
-to the design (see `design` → `references/guardrails.md`).
+to the design (see `design` → the guardrails reference).
