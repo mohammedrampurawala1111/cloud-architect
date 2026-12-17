@@ -3,6 +3,23 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-12-17
+
+### Added
+- **ask skill.** Answers a developer's question about an existing system, such
+  as whether a change is allowed, why something was chosen or which decision
+  covers a part of the system. It reads the decision records, the org profile
+  and, briefly, the code, then gives one verdict (yes, yes with conditions, no,
+  not decided yet, or your call) with the record, guardrail or file that backs
+  it. It quotes fitness criteria, notices met revisit triggers, reports code
+  that contradicts a record, and writes nothing unless asked to draft a
+  Proposed decision record.
+
+### Fixed
+- **Org profile fields.** The interview skill pointed to an org profile format
+  in the README that was removed in 1.2.7; it now points to the guardrails
+  reference.
+
 ## [1.2.12] — 2026-12-17
 
 Eleventh pass for the Claude plugin directory check, which still flagged
