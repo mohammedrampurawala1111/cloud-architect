@@ -34,6 +34,9 @@ self-reported.
   from `0001`. If an `adr/` folder already exists in the repo, continue its
   numbering and match its format instead.
 - Also write `adr/README.md` with an index table: number, title, status, date.
+- Keep `decision-log.md` next to the `adr/` folder (see **Decision log**
+  below). If the repo keeps its records somewhere else, put the log next to
+  that folder.
 
 ## Template
 
@@ -83,6 +86,56 @@ and in Context name the guardrail and the approved alternative; in Decision
 drivers say why the alternative doesn't meet the requirement; in Consequences
 state what supporting it adds (skills, upgrades, a second tool to run). `Deciders:` is the org
 owner from the org profile, or the decision-maker.
+
+## Changing a decision
+Never rewrite an earlier record's Context, Decision or Consequences: the
+record is what was decided at the time. To change a decision:
+1. Write a new record with the next number. Under the status line add
+   `- **Supersedes:** NNNN`, and add a section **What changed from NNNN**:
+   the old decision in one line, the new one in one line, and the trigger
+   (the old record's "Revisit when" item that was met, a new requirement, or
+   the question that started it).
+2. While the new record is Proposed, the old one stays as it is. When the new
+   one is Accepted, change only the old record's status line to
+   `Superseded by MMMM` and update `adr/README.md`.
+3. Add a decision log entry.
+
+## Decision log
+`decision-log.md` answers "what changed, when, and why did we do that?" months
+later, when nobody remembers the conversation. One entry per change to what is
+decided, newest first. Write an entry when you:
+- write a new record or an exception record;
+- write a record that supersedes another, or mark one Superseded;
+- record a status change (Proposed to Accepted or Rejected, through
+  `decision-brief`);
+- record a small decision the user settles in conversation that needs no
+  record (easy to reverse), when the user agrees to log it;
+- report code that contradicts a record and the user decides what to do.
+
+Don't log questions that changed nothing.
+
+```markdown
+# Decision log: <system name>
+
+Newest first. Entries are never edited; a correction is a new entry.
+
+## YYYY-MM-DD · <what changed, in a few words>
+- **Change:** New record | Superseded | Status change | Exception | Small decision (no record) | Drift
+- **What:** the decision now, in one or two lines.
+- **Asked:** the user's question or request that started it, word for word,
+  in quotes. "Not from a question" if it came from a review or a trigger.
+- **Why:** one or two lines: the requirement, the trigger met, or the reason.
+- **Records:** ADR numbers with their status after this change, or "none".
+- **Decided by:** the person or role the user named; "pending: <role>" while
+  Proposed. Never guess a name.
+```
+
+Rules for the log:
+- Append only. Add new entries at the top; never edit or delete old ones.
+- Quote the question exactly; don't summarise it into something tidier.
+- Names only as the user gave them. No other personal data.
+- With no repository or writable folder, give the entry in the conversation
+  as Markdown for the user to keep.
 
 ## Rules
 - Status is **Proposed** until the decision-maker (e.g. the CTO) has decided and
