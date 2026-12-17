@@ -24,7 +24,8 @@ that contacts an environment.
    zone, IaC, CI/CD, observability, golden paths) and policies. Don't ask what it
    answers; list it under **Constraints** as "from the org profile". If it
    doesn't exist and the user mentions a platform team or company standards,
-   offer once to write one from their answers (format: the README's "Org profile" section).
+   offer once to write one from their answers, with the fields listed in
+   `guardrails.md` in the `design` skill's references folder.
 2. **Repository evidence.** If you're in a code repository, scan it as
    described in `references/repo-scan.md` and use its team-profile evidence
    lines. What counts as evidence:

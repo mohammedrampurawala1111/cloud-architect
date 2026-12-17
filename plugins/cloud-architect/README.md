@@ -94,6 +94,10 @@ needs and writes the design. Some things you can ask for:
   conditions become fitness criteria.
 - **Just the team check.** Ask whether your team can run a given option to get
   its complexity budget and a verdict per option.
+- **A question about the architecture you have.** Ask whether you can add a
+  cache, why the team chose a queue, or which decision covers billing. You get
+  a verdict (yes, yes with conditions, no, not decided yet, or your call) and
+  the decision record, guardrail or file that backs it. Nothing is written.
 
 **What happens after you ask**
 
@@ -154,6 +158,9 @@ needs and writes the design. Some things you can ask for:
 - **CTO decision brief.** One page written as the principal architect's
   recommendation: options at a glance with cost, team fit and guardrail
   exceptions, what approving commits you to, top risks and a sign-off block.
+- **Answers from what is decided.** Developers ask whether a change fits; the
+  answer cites the decision record, its fitness criteria, the org guardrail or
+  the code, and flags code that already contradicts a record.
 - **Decision records.** Records for the hard-to-reverse decisions, each with a
   reason and fitness criteria, proposed until the decision-maker signs off.
 
@@ -167,6 +174,7 @@ when the request calls for them.
 | Skill | Purpose |
 |---|---|
 | design | The full workflow for a new system |
+| ask | Answers questions about an existing system from its decision records, guardrails and code |
 | extend | A feature that fits an existing codebase |
 | migrate | Migration architecture: phases, data, cut-over, rollback |
 | interview | Requirements, org profile, repository evidence and team profile |

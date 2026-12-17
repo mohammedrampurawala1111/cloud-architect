@@ -1,6 +1,6 @@
 ---
 name: extend
-description: Design a new feature or capability inside an existing system - reads the codebase read-only, records its architecture and patterns with file references, and proposes a design that fits them, introducing new components only when a requirement needs one. Use when the user has existing code and asks how to design, architect or add a feature, integration or service to it.
+description: Design a new feature or capability inside an existing system - reads the codebase read-only, records its architecture and patterns with file references, and proposes a design that fits them, introducing new components only when a requirement needs one. Use when the user has existing code and asks how to design, architect or add a feature, integration or service to it. For a question about what is already decided (can we use X, why Y), use ask.
 argument-hint: "[the feature to design]"
 ---
 
