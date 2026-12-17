@@ -2,7 +2,7 @@
 
 **Right-sized architecture your team can actually run, in the regions and under the rules you need.**
 
-A Claude plugin that does one job: it produces architecture, with its reasoning,
+This plugin does one job for Claude: it produces architecture, with its reasoning,
 for a new system, a new feature in an existing codebase, or a migration. It
 interviews you about what you are building and who will run it, reads your
 org's guardrails and what the repository shows about your team, scores how much
@@ -65,7 +65,7 @@ review.
 
 The plugin is guidance and reference data only.
 
-## How to use
+## What you can ask for
 
 Ask in plain language, or name the skill you want, for example the
 cloud-architect migrate skill. The plugin picks the workflow, asks what it
@@ -202,7 +202,6 @@ architecture folder it wrote, unedited, with a CTO making the final decision:
 
 | Problem | What to do |
 |---|---|
-| The plugin didn't start | Name the skill, for example the cloud-architect design skill, then describe what you are building |
 | The team score or a verdict looks wrong | Check the reasoning line under the budget: it lists each team fact it used. Correct the fact and ask it to score again |
 | It recommends something your platform team doesn't allow | Add an org profile or state the rules in your request; anything outside them becomes an explicit exception |
 | You can't find the files | They are in the architecture folder it named in your repository. Ask it not to write files to get the answer in chat instead |

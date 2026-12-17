@@ -3,6 +3,16 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.12] — 2026-12-17
+
+Eleventh pass for the Claude plugin directory check, which still flagged
+README.md. No change to the skills.
+
+### Changed
+- **README wording.** The opening line no longer reads like the start of a
+  command, the How to use heading is now What you can ask for, and the
+  troubleshooting row about getting the plugin to start is gone.
+
 ## [1.2.11] — 2026-12-17
 
 Tenth pass for the Claude plugin directory check, which still flagged
