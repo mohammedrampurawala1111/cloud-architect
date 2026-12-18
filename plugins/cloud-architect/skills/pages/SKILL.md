@@ -92,7 +92,7 @@ The page shows:
    questions.
 4. **Drift I found**.
 
-No secrets, credentials, customer data or other people's personal data on
+No secrets, passwords, keys, customer data or other people's personal data on
 either page. Names only as the user gave them.
 
 ## Look

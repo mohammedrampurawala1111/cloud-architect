@@ -36,7 +36,7 @@ Grep or Read anything in the user's repository, and follow it for the scan.
   the first step; the other skills named here are also folders next to this
   skill's folder), then read
   the entry points and data access to confirm. Record what you read with
-  `file:line` references.
+  file-and-line references.
 - **From the user** (always): what runs where (servers, VMs, databases with
   engine, version and size), batch jobs and their windows, file transfers and
   partner interfaces, integrations, current availability and the downtime the
@@ -46,7 +46,7 @@ Grep or Read anything in the user's repository, and follow it for the scan.
 
 Produce a **workload table**: workload, technology, size, dependencies
 (inbound and outbound), how critical, and what's hard to move (licensing,
-stateful sessions, hard-coded IPs, shared file systems, tightly coupled batch).
+stateful sessions, hard-coded server locations, shared file systems, tightly coupled batch).
 
 ## 2. Strategy per workload
 For each workload choose one, with a "because" from the facts above:
@@ -87,8 +87,9 @@ Order the moves into **phases** (usually 2-5). For each phase:
   Name the engine pair and say what to verify (tool support, data types,
   stored procedures, character sets, size vs the downtime window).
 - **Cut-over approach:** big bang, per workload, per tenant or partner, or
-  gradual traffic shift; how clients and partners are switched (DNS, endpoint
-  config, keeping hostnames, credentials and IP allow-lists for partners).
+  gradual traffic shift; how clients and partners are switched over (name resolution, connection
+  settings, and whether partners can keep the same server names and sign-in
+  details).
 - **Rollback approach:** how to go back if the cut-over fails, how data written
   after the switch gets back to the old side (reverse replication, replay, or
   accept loss), and the **point of no return**: the step after which rollback
@@ -134,7 +135,7 @@ ADRs for a migration include the strategy for each critical workload, the data
 migration method for each critical store, and the cut-over approach. Their
 **fitness criteria** check the result, for example "Zero row-count and checksum
 differences between source and target before the switch", "Partners keep the
-same SFTP hostname and credentials".
+same server name and sign-in details for file transfers".
 
 Before finishing, run the consistency check (step 6 of `design` if it is
 loaded; otherwise Read the consistency reference in the `design` skill's references folder, section 5)

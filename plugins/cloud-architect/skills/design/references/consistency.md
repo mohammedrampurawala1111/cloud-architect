@@ -57,7 +57,7 @@ diagrams and the recovery table, or not exist anywhere.
 Each one is in the design, or its absence is a named risk:
 - **Environment separation:** production separate from non-production (separate
   accounts, subscriptions or projects at minimum). Feature flags don't replace it.
-- **Secrets:** a managed secret store, and how credentials rotate.
+- **Secrets:** a managed secret store, and how passwords and keys rotate.
 - **Identity:** how users and services authenticate.
 - **Observability:** logs, metrics and the signals behind the availability target.
 - **Backups:** covered by the recovery table above.

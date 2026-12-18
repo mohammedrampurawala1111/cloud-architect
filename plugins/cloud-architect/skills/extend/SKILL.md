@@ -50,7 +50,7 @@ the feature, how it reaches the data store, how async work is done, and the
 auth / tenancy middleware. Read only what the feature touches; don't survey
 the whole repo, and don't read files one at a time.
 
-Record the **patterns** as facts with `file:line` references:
+Record the **patterns** as facts with file-and-line references:
 
 | Concern | What the code does | Evidence |
 |---|---|---|

@@ -3,6 +3,17 @@
 All notable changes to the `cloud-architect` plugin. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] — 2026-12-18
+
+Second pass for the directory's check on updates to live plugins. No change in
+behaviour.
+
+### Changed
+- **Wording.** File-and-line references, partner cut-over details and secret
+  rotation are described in plain words.
+- **Manifest.** The plugin's own manifest has no web address; the listing
+  carries the project's links.
+
 ## [1.3.1] — 2026-12-17
 
 First update after the plugin went live in the Claude plugin directory, whose
