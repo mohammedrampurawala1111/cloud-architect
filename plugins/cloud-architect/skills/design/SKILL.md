@@ -392,7 +392,7 @@ this design.
   say why when you leave them out.
 - Prefer a modular monolith for teams under ~8 engineers unless there's a
   concrete reason to split.
-- Always cover identity, secrets (a managed secret store and how credentials
+- Always cover identity, secrets (a managed secret store and how passwords and keys
   rotate), observability, backups, CI/CD and environment separation (at least
   separate production from non-production, for example accounts or projects).
 - No single point of failure that contradicts the availability target, for example one

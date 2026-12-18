@@ -54,7 +54,7 @@ that contacts an environment.
   answer would change the design (for example "real-time" → ask latency target;
   "health data" → ask jurisdiction).
 - Accept "don't know" and record it as an assumption.
-- Never ask for secrets, credentials or account IDs.
+- Never ask for secrets, passwords, keys or account IDs.
 
 ## Question bank (pick, don't recite)
 
